@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Challenge Tracker - OS Syllabus</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+}
+
+/* Login Page */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-box {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-box h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.login-box .subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #555;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+}
+
+.error-msg {
+  color: #e74c3c;
+  background: #fde8e8;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  text-align: center;
+  display: none;
+}
+
+.error-msg.show {
+  display: block;
+}
+
+.credentials-hint {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* App Shell */
+#appShell {
+  display: none;
+}
+
+/* Navbar */
+.navbar {
+  background: white;
+  padding: 15px 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-badge {
+  background: #667eea;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.btn-logout {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.btn-logout:hover {
+  background: #c0392b;
+}
+
+/* Main Content */
+.main-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+/* Welcome Section */
+.welcome-section {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.welcome-section h2 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.welcome-section p {
+  color: #666;
+}
+
+/* Battle Bar */
+.battle-section {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.battle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.battle-name {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.battle-name.you {
+  color: #667eea;
+}
+
+.battle-name.rival {
+  color: #f5576c;
+}
+
+.battle-vs {
+  font-weight: 700;
+  color: #764ba2;
+  font-size: 18px;
+}
+
+.battle-track {
+  height: 35px;
+  background: #e9ecef;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  position: relative;
+}
+
+.battle-fill {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.battle-fill.you-fill {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.battle-fill.rival-fill {
+  background: linear-gradient(90deg, #f093fb, #f5576c);
+}
+
+.battle-divider {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255,255,255,0.6);
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 700;
+  display: block;
+}
+
+.stat-number.primary {
+  color: #667eea;
+}
+.stat-number.success {
+  color: #27ae60;
+}
+.stat-number.warning {
+  color: #f39c12;
+}
+.stat-number.danger {
+  color: #e74c3c;
+}
+.stat-number.info {
+  color: #3498db;
+}
+
+.stat-label {
+  color: #888;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Modules Section */
+.modules-section {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.section-header h3 {
+  color: #333;
+}
+
+.add-module-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-module-form input,
+.add-module-form select {
+  padding: 10px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.add-module-form input:focus,
+.add-module-form select:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.btn-add {
+  padding: 10px 20px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-add:hover {
+  background: #219a52;
+}
+
+.btn-add-sub {
+  padding: 6px 14px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-add-sub:hover {
+  background: #2980b9;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filters select,
+.filters input {
+  padding: 8px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Module Cards */
+.modules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.module-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  border-left: 5px solid #667eea;
+  padding: 20px;
+  transition: all 0.3s;
+}
+
+.module-card.completed {
+  border-left-color: #27ae60;
+  background: #f0faf4;
+}
+
+.module-card .module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.module-card .module-info {
+  flex: 1;
+}
+
+.module-card .module-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+}
+
+.module-card .module-subject {
+  color: #888;
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.module-card .module-lectures {
+  color: #999;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.module-card .module-stats {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.module-card .module-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 150px;
+}
+
+.module-card .module-progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 80px;
+}
+
+.module-card .module-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.5s ease;
+  border-radius: 4px;
+}
+
+.module-card .module-progress-text {
+  font-weight: 700;
+  font-size: 14px;
+  color: #667eea;
+  min-width: 45px;
+}
+
+.module-card .module-status {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+.module-card .module-status.completed {
+  color: #27ae60;
+  background: #e8f5e9;
+}
+
+.module-card .module-status.in-progress {
+  color: #f39c12;
+  background: #fff3e0;
+}
+
+.module-card .module-status.pending {
+  color: #999;
+  background: #f5f5f5;
+}
+
+.module-card .module-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-delete-module {
+  padding: 6px 14px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-delete-module:hover {
+  background: #c0392b;
+}
+
+/* Submodules */
+.submodules {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e9ecef;
+}
+
+.submodule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: white;
+  border-radius: 8px;
+  transition: all 0.3s;
+  border-left: 3px solid #e9ecef;
+}
+
+.submodule-item.completed {
+  border-left-color: #27ae60;
+  background: #f0faf4;
+}
+
+.submodule-item.in-progress {
+  border-left-color: #f39c12;
+  background: #fff8e1;
+}
+
+.submodule-item .submodule-name {
+  font-size: 14px;
+  color: #333;
+  flex: 1;
+}
+
+.submodule-item .submodule-status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 10px;
+  margin: 0 10px;
+}
+
+.submodule-item .submodule-status.completed {
+  color: #27ae60;
+  background: #e8f5e9;
+}
+
+.submodule-item .submodule-status.in-progress {
+  color: #f39c12;
+  background: #fff3e0;
+}
+
+.submodule-item .submodule-status.pending {
+  color: #999;
+  background: #f5f5f5;
+}
+
+.submodule-item .submodule-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.btn-complete-sub {
+  padding: 4px 12px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-complete-sub:hover {
+  background: #219a52;
+}
+
+.btn-complete-sub.completed {
+  background: #95a5a6;
+  cursor: not-allowed;
+}
+
+.btn-progress-sub {
+  padding: 4px 12px;
+  background: #f39c12;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-progress-sub:hover {
+  background: #d68910;
+}
+
+.btn-delete-sub {
+  padding: 4px 10px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-delete-sub:hover {
+  background: #c0392b;
+}
+
+.add-sub-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.add-sub-form input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 13px;
+  min-width: 200px;
+}
+
+.add-sub-form input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #27ae60;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s ease;
+  z-index: 1000;
+  max-width: 400px;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast.error {
+  background: #e74c3c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+  }
+  
+  .main-content {
+    padding: 15px;
+  }
+  
+  .add-module-form {
+    flex-direction: column;
+  }
+  
+  .add-module-form input,
+  .add-module-form select,
+  .btn-add {
+    width: 100%;
+  }
+  
+  .battle-header {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .module-card .module-header {
+    flex-direction: column;
+  }
+  
+  .module-card .module-stats {
+    width: 100%;
+  }
+  
+  .module-card .module-progress {
+    flex: 1;
+  }
+  
+  .submodule-item {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .submodule-item .submodule-name {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= LOGIN PAGE ======================= -->
+<div id="loginPage" class="login-container">
+  <div class="login-box">
+    <h1>📚 OS Learning Challenge</h1>
+    <p class="subtitle">Master Operating Systems with your learning partner</p>
+    
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="user1 or user2" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+      </div>
+      
+      <div id="errorMessage" class="error-msg">
+        ❌ Invalid username or password
+      </div>
+      
+      <button type="submit" class="btn-primary">🚀 Enter Challenge</button>
+    </form>
+    
+    <div class="credentials-hint">
+      <strong>Demo Credentials:</strong><br>
+      <span style="color:#667eea;font-weight:600;">user1</span> / <span style="color:#e74c3c;font-weight:600;">user123</span> 
+      &nbsp;·&nbsp; 
+      <span style="color:#667eea;font-weight:600;">user2</span> / <span style="color:#e74c3c;font-weight:600;">user123</span>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= APP SHELL ======================= -->
+<div id="appShell">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">📚 OS Challenge Tracker</div>
+    <div class="nav-right">
+      <span class="user-badge" id="userBadge">👤 User</span>
+      <button class="btn-logout" id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+  
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Welcome -->
+    <div class="welcome-section">
+      <h2 id="welcomeMsg">Welcome back! 👋</h2>
+      <p id="userStats">Complete all sub-topics in each module to mark it as completed</p>
+    </div>
+    
+    <!-- Battle Bar -->
+    <div class="battle-section">
+      <div class="battle-header">
+        <span class="battle-name you" id="battleYou">You</span>
+        <span class="battle-vs">⚔️ VS</span>
+        <span class="battle-name rival" id="battleRival">Rival</span>
+      </div>
+      <div class="battle-track">
+        <div class="battle-fill you-fill" id="battleFillLeft">0%</div>
+        <div class="battle-divider"></div>
+        <div class="battle-fill rival-fill" id="battleFillRight">0%</div>
+      </div>
+    </div>
+    
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-number primary" id="statModules">0</span>
+        <span class="stat-label">📚 Total Modules</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number success" id="statCompletedModules">0</span>
+        <span class="stat-label">✅ Completed Modules</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number warning" id="statSubtopics">0</span>
+        <span class="stat-label">📝 Total Sub-topics</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number success" id="statCompletedSubtopics">0</span>
+        <span class="stat-label">✅ Completed Sub-topics</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number primary" id="statProgress">0%</span>
+        <span class="stat-label">📊 Your Progress</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number danger" id="statRivalProgress">0%</span>
+        <span class="stat-label">👤 Rival Progress</span>
+      </div>
+    </div>
+    
+    <!-- Modules -->
+    <div class="modules-section">
+      <div class="section-header">
+        <h3>📋 Operating System Modules</h3>
+        <form class="add-module-form" id="addModuleForm">
+          <input type="text" id="moduleName" placeholder="Module name" required>
+          <input type="number" id="moduleLectures" placeholder="Lectures" min="1" required>
+          <button type="submit" class="btn-add">+ Add Module</button>
+        </form>
+      </div>
+      
+      <!-- Filters -->
+      <div class="filters">
+        <select id="filterStatus">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="in-progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+        <input type="text" id="searchModule" placeholder="🔍 Search modules...">
+      </div>
+      
+      <!-- Modules Grid -->
+      <div class="modules-grid" id="modulesGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// COMPLETE LEARNING TRACKER WITH MODULES & SUBMODULES
+// ============================================================
+
+// ============================================================
+// 1. DATA LAYER - Based on OS Syllabus
+// ============================================================
+
+// Users
+const USERS = {
+  'user1': { password: 'user123', name: 'Akanksha' },
+  'user2': { password: 'user123', name: 'Vaishnavi' }
+};
+
+// Initial Modules with Submodules (Based on OS Syllabus)
+let modules = [
+  {
+    id: 1,
+    name: 'Introduction to Operating Systems',
+    lectures: 6,
+    submodules: [
+      'Operating Systems Overview - System Overview and Functions',
+      'What does an OS do?',
+      'Operating System Operations',
+      'Operating System Structure',
+      'Protection and Security',
+      'Computing Environments',
+      'Open Source Operating System',
+      'Booting',
+      'Operating System Services',
+      'System Calls, Types of System Calls and their Working'
+    ]
+  },
+  {
+    id: 2,
+    name: 'Processes and Threads',
+    lectures: 6,
+    submodules: [
+      'Process Concept - Processes, Process States, Process Control Block',
+      'Process Scheduling - Scheduling Queues, Schedulers, Context Switch',
+      'Operations on Process - Process Creation with fork(), Process Termination',
+      'Thread Scheduling - Threads, Benefits, Multithreading Models, Thread Libraries'
+    ]
+  },
+  {
+    id: 3,
+    name: 'Process Scheduling',
+    lectures: 7,
+    submodules: [
+      'Basic Concept - CPU-I/O Burst Cycle, Scheduling Criteria',
+      'CPU Scheduler, Preemptive Scheduling, Dispatcher',
+      'Scheduling Algorithms - FCFS',
+      'SJF Scheduling',
+      'Priority Scheduling',
+      'Round-Robin Scheduling',
+      'Multiple Queue Scheduling, Multilevel Feedback Queue Scheduling'
+    ]
+  },
+  {
+    id: 4,
+    name: 'Synchronization',
+    lectures: 5,
+    submodules: [
+      'Background',
+      'Critical Section Problem',
+      'Semaphores: Usage, Implementation',
+      'The Bounded Buffer Problem',
+      'The Reader Writer Problem',
+      'The Dining Philosopher Problem'
+    ]
+  },
+  {
+    id: 5,
+    name: 'Memory Management',
+    lectures: 12,
+    submodules: [
+      'Background - Basic Hardware, Address Binding',
+      'Logical Versus Physical Address Space',
+      'Dynamic Loading, Dynamic Linking and Shared Libraries',
+      'Swapping',
+      'Contiguous Memory Allocation - Memory Mapping and Protection',
+      'Memory Allocation, Fragmentation',
+      'Paging - Basic Method, Hardware Support',
+      'Protection, Shared Pages',
+      'Segmentation - Basic Concept, Hardware',
+      'Virtual Memory Management - Background, Demand Paging',
+      'Performance of Demand Paging',
+      'Page Replacement - FIFO, Optimal, LRU, MFU'
+    ]
+  },
+  {
+    id: 6,
+    name: 'Process Deadlocks',
+    lectures: 7,
+    submodules: [
+      'System Model',
+      'Deadlock Characterization - Necessary Conditions',
+      'Resource Allocation Graph',
+      'Deadlock Prevention and Avoidance - Safe State',
+      'Resource Allocation Graph Algorithm, Banker\'s Algorithm',
+      'Deadlock Detection',
+      'Recovery from Deadlock - Process Termination, Resource Preemption'
+    ]
+  },
+  {
+    id: 7,
+    name: 'File System Management',
+    lectures: 6,
+    submodules: [
+      'File Concept, File Attributes, File Operations',
+      'Access Methods - Sequential, Direct',
+      'Directory Overview, Single Level Directory, Two Level Directory',
+      'Tree Structure Directory, Acyclic Graph Directory',
+      'Allocation Methods - Contiguous, Linked, Indexed Allocation',
+      'Free Space Management - Bit Vector, Linked list, Grouping'
+    ]
+  },
+  {
+    id: 8,
+    name: 'Disk Scheduling',
+    lectures: 4,
+    submodules: [
+      'Overview, Disk Structure',
+      'Disk Scheduling, FCFS Scheduling',
+      'SSTF Scheduling',
+      'SCAN Scheduling, LOOK Scheduling, Disk Management'
+    ]
+  },
+  {
+    id: 9,
+    name: 'Distributed Operating Systems',
+    lectures: 11,
+    submodules: [
+      'What is a Distributed System, Design Goals',
+      'Types of Distributed Systems',
+      'Architectural Styles - Layered, Object-based',
+      'Resource-Centered Architectures',
+      'System Architecture - Centralized Organization',
+      'Decentralized Organizations, Peer-to-Peer Systems',
+      'Hybrid Architectures',
+      'Network File System (NFS)',
+      'Web-based Distributed Systems'
+    ]
+  },
+  {
+    id: 10,
+    name: 'Mobile Operating Systems',
+    lectures: 7,
+    submodules: [
+      'Introduction',
+      'Features',
+      'Special Constraints and Requirements',
+      'Special Service Requirements',
+      'ARM and Intel architectures - Power Management',
+      'Mobile OS Architectures - Underlying OS, Kernel Structure',
+      'Runtime Issues, Approaches to Power Management',
+      'Commercial Mobile OS - Windows Mobile, iPhone OS (iOS), Android',
+      'Comparative Study - Palm OS, Android, Symbian OS, Blackberry OS, Apple iOS'
+    ]
+  }
+];
+
+let nextModuleId = 11;
+
+// Progress tracking for submodules
+let progress = {
+  'user1': {},
+  'user2': {}
+};
+
+// Initialize progress for all submodules
+function initProgress() {
+  modules.forEach(module => {
+    ['user1', 'user2'].forEach(user => {
+      if (!progress[user]) progress[user] = {};
+      
+      module.submodules.forEach((sub, index) => {
+        const key = `${module.id}-${index}`;
+        if (!progress[user][key]) {
+          progress[user][key] = {
+            status: 'pending', // pending, in-progress, completed
+            completedDate: null
+          };
+        }
+      });
+    });
+  });
+}
+
+initProgress();
+
+// ============================================================
+// 2. STATE
+// ============================================================
+
+let currentUser = null;
+let currentFilter = 'all';
+let searchQuery = '';
+
+// ============================================================
+// 3. DOM REFERENCES
+// ============================================================
+
+const loginPage = document.getElementById('loginPage');
+const appShell = document.getElementById('appShell');
+const loginForm = document.getElementById('loginForm');
+const usernameInput = document.getElementById('username');
+const passwordInput = document.getElementById('password');
+const errorMessage = document.getElementById('errorMessage');
+const logoutBtn = document.getElementById('logoutBtn');
+const modulesGrid = document.getElementById('modulesGrid');
+const addModuleForm = document.getElementById('addModuleForm');
+const filterStatus = document.getElementById('filterStatus');
+const searchModule = document.getElementById('searchModule');
+const toast = document.getElementById('toast');
+
+// ============================================================
+// 4. UTILITY FUNCTIONS
+// ============================================================
+
+function getToday() {
+  return new Date().toDateString();
+}
+
+function getModuleProgress(user, module) {
+  let total = module.submodules.length;
+  let completed = 0;
+  let inProgress = 0;
+  
+  module.submodules.forEach((sub, index) => {
+    const key = `${module.id}-${index}`;
+    if (progress[user] && progress[user][key]) {
+      const status = progress[user][key].status;
+      if (status === 'completed') completed++;
+      else if (status === 'in-progress') inProgress++;
+    }
+  });
+  
+  return {
+    total,
+    completed,
+    inProgress,
+    pending: total - completed - inProgress,
+    percentage: total > 0 ? Math.round((completed / total) * 100) : 0,
+    isComplete: total > 0 && completed === total
+  };
+}
+
+function getUserProgress(user) {
+  let totalSubmodules = 0;
+  let completedSubmodules = 0;
+  let completedModules = 0;
+  
+  modules.forEach(module => {
+    const progress = getModuleProgress(user, module);
+    totalSubmodules += progress.total;
+    completedSubmodules += progress.completed;
+    if (progress.isComplete) completedModules++;
+  });
+  
+  return {
+    totalSubmodules,
+    completedSubmodules,
+    completedModules,
+    totalModules: modules.length,
+    percentage: totalSubmodules > 0 ? Math.round((completedSubmodules / totalSubmodules) * 100) : 0
+  };
+}
+
+function getFilteredModules() {
+  let filtered = [...modules];
+  
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    filtered = filtered.filter(m => 
+      m.name.toLowerCase().includes(q) ||
+      m.submodules.some(s => s.toLowerCase().includes(q))
+    );
+  }
+  
+  if (currentFilter !== 'all') {
+    filtered = filtered.filter(m => {
+      const prog = getModuleProgress(currentUser, m);
+      if (currentFilter === 'completed') return prog.isComplete;
+      if (currentFilter === 'in-progress') return !prog.isComplete && prog.completed > 0;
+      if (currentFilter === 'pending') return prog.completed === 0;
+      return true;
+    });
+  }
+  
+  return filtered;
+}
+
+// ============================================================
+// 5. RENDER FUNCTIONS
+// ============================================================
+
+function renderBattleBar() {
+  const userProg = getUserProgress(currentUser);
+  const rival = currentUser === 'user1' ? 'user2' : 'user1';
+  const rivalProg = getUserProgress(rival);
+  
+  const total = userProg.percentage + rivalProg.percentage;
+  const leftPct = total > 0 ? (userProg.percentage / total) * 100 : 50;
+  const rightPct = total > 0 ? (rivalProg.percentage / total) * 100 : 50;
+  
+  document.getElementById('battleFillLeft').style.width = leftPct + '%';
+  document.getElementById('battleFillLeft').textContent = userProg.percentage + '%';
+  document.getElementById('battleFillRight').style.width = rightPct + '%';
+  document.getElementById('battleFillRight').textContent = rivalProg.percentage + '%';
+  
+  document.getElementById('battleYou').textContent = USERS[currentUser].name;
+  document.getElementById('battleRival').textContent = USERS[rival].name;
+}
+
+function renderStats() {
+  const userProg = getUserProgress(currentUser);
+  const rival = currentUser === 'user1' ? 'user2' : 'user1';
+  const rivalProg = getUserProgress(rival);
+  
+  document.getElementById('statModules').textContent = userProg.totalModules;
+  document.getElementById('statCompletedModules').textContent = userProg.completedModules;
+  document.getElementById('statSubtopics').textContent = userProg.totalSubmodules;
+  document.getElementById('statCompletedSubtopics').textContent = userProg.completedSubmodules;
+  document.getElementById('statProgress').textContent = userProg.percentage + '%';
+  document.getElementById('statRivalProgress').textContent = rivalProg.percentage + '%';
+}
+
+function renderModules() {
+  const filtered = getFilteredModules();
+  
+  if (filtered.length === 0) {
+    modulesGrid.innerHTML = `
+      <div style="text-align:center;padding:40px;color:#999;">
+        📭 No modules found. Add a module to get started!
+      </div>
+    `;
+    return;
+  }
+  
+  modulesGrid.innerHTML = filtered.map(module => {
+    const prog = getModuleProgress(currentUser, module);
+    const statusClass = prog.isComplete ? 'completed' : (prog.completed > 0 ? 'in-progress' : 'pending');
+    const statusText = prog.isComplete ? '✅ Complete' : (prog.completed > 0 ? '🔄 In Progress' : '⏳ Pending');
+    
+    return `
+      <div class="module-card ${statusClass}" data-id="${module.id}">
+        <div class="module-header">
+          <div class="module-info">
+            <div class="module-name">${module.name}</div>
+            <div class="module-subject">📚 ${module.lectures} Lectures</div>
+            <div class="module-lectures">${module.submodules.length} sub-topics</div>
+          </div>
+          <div class="module-stats">
+            <div class="module-progress">
+              <div class="module-progress-bar">
+                <div class="module-progress-fill" style="width:${prog.percentage}%"></div>
+              </div>
+              <span class="module-progress-text">${prog.percentage}%</span>
+            </div>
+            <span class="module-status ${statusClass}">${statusText}</span>
+            <button class="btn-delete-module" onclick="deleteModule(${module.id})">🗑️</button>
+          </div>
+        </div>
+        
+        <div class="submodules">
+          ${module.submodules.map((sub, index) => {
+            const key = `${module.id}-${index}`;
+            const subProgress = progress[currentUser][key] || { status: 'pending' };
+            const isCompleted = subProgress.status === 'completed';
+            const isInProgress = subProgress.status === 'in-progress';
+            const subStatusClass = isCompleted ? 'completed' : (isInProgress ? 'in-progress' : 'pending');
+            const subStatusText = isCompleted ? '✅ Done' : (isInProgress ? '🔄 In Progress' : '⏳ Pending');
+            
+            return `
+              <div class="submodule-item ${subStatusClass}">
+                <span class="submodule-name">${sub}</span>
+                <span class="submodule-status ${subStatusClass}">${subStatusText}</span>
+                <div class="submodule-actions">
+                  ${!isCompleted ? `
+                    <button class="btn-progress-sub" onclick="setSubProgress(${module.id}, ${index}, 'in-progress')">🔄</button>
+                    <button class="btn-complete-sub" onclick="setSubProgress(${module.id}, ${index}, 'completed')">✅</button>
+                  ` : `
+                    <button class="btn-complete-sub completed" disabled>✅</button>
+                  `}
+                  <button class="btn-delete-sub" onclick="deleteSubmodule(${module.id}, ${index})">🗑️</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+          
+          <form class="add-sub-form" onsubmit="addSubmodule(event, ${module.id})">
+            <input type="text" id="subInput_${module.id}" placeholder="Add new sub-topic..." required>
+            <button type="submit" class="btn-add-sub">+ Add Sub-topic</button>
+          </form>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderAll() {
+  if (!currentUser) return;
+  
+  document.getElementById('welcomeMsg').textContent = `Welcome, ${USERS[currentUser].name}! 👋`;
+  document.getElementById('userStats').textContent = 
+    `Complete all sub-topics in each module to mark it as completed.`;
+  
+  renderBattleBar();
+  renderStats();
+  renderModules();
+}
+
+// ============================================================
+// 6. ACTION FUNCTIONS
+// ============================================================
+
+function setSubProgress(moduleId, subIndex, status) {
+  if (!currentUser) return;
+  
+  const key = `${moduleId}-${subIndex}`;
+  if (!progress[currentUser][key]) {
+    progress[currentUser][key] = { status: 'pending', completedDate: null };
+  }
+  
+  progress[currentUser][key].status = status;
+  if (status === 'completed') {
+    progress[currentUser][key].completedDate = getToday();
+  }
+  
+  saveData();
+  renderAll();
+  
+  // Check if module is now complete
+  const module = modules.find(m => m.id === moduleId);
+  if (module) {
+    const prog = getModuleProgress(currentUser, module);
+    if (prog.isComplete) {
+      showToast(`🎉 Module "${module.name}" is now complete!`);
+    } else if (status === 'completed') {
+      showToast('✅ Sub-topic completed!');
+    } else if (status === 'in-progress') {
+      showToast('🔄 Sub-topic marked as in progress');
+    }
+  }
+}
+
+function deleteSubmodule(moduleId, subIndex) {
+  if (!currentUser) return;
+  if (!confirm('Delete this sub-topic?')) return;
+  
+  const module = modules.find(m => m.id === moduleId);
+  if (module) {
+    module.submodules.splice(subIndex, 1);
+    
+    // Remove progress
+    const key = `${moduleId}-${subIndex}`;
+    delete progress[currentUser][key];
+    
+    // Reindex remaining submodules
+    const newProgress = {};
+    module.submodules.forEach((sub, idx) => {
+      const oldKey = `${moduleId}-${idx}`;
+      const newKey = `${moduleId}-${idx}`;
+      if (progress[currentUser][oldKey]) {
+        newProgress[newKey] = progress[currentUser][oldKey];
+      }
+    });
+    progress[currentUser] = { ...progress[currentUser], ...newProgress };
+    
+    saveData();
+    renderAll();
+    showToast('🗑️ Sub-topic deleted');
+  }
+}
+
+function addSubmodule(event, moduleId) {
+  event.preventDefault();
+  if (!currentUser) return;
+  
+  const input = document.getElementById(`subInput_${moduleId}`);
+  const name = input.value.trim();
+  if (!name) return;
+  
+  const module = modules.find(m => m.id === moduleId);
+  if (module) {
+    module.submodules.push(name);
+    const newIndex = module.submodules.length - 1;
+    const key = `${moduleId}-${newIndex}`;
+    progress[currentUser][key] = { status: 'pending', completedDate: null };
+    
+    // Also add for rival
+    const rival = currentUser === 'user1' ? 'user2' : 'user1';
+    progress[rival][key] = { status: 'pending', completedDate: null };
+    
+    saveData();
+    renderAll();
+    input.value = '';
+    showToast('📝 Sub-topic added!');
+  }
+}
+
+function deleteModule(moduleId) {
+  if (!currentUser) return;
+  if (!confirm('Delete this module and all its sub-topics?')) return;
+  
+  modules = modules.filter(m => m.id !== moduleId);
+  
+  // Remove progress for this module
+  Object.keys(progress).forEach(user => {
+    Object.keys(progress[user]).forEach(key => {
+      if (key.startsWith(`${moduleId}-`)) {
+        delete progress[user][key];
+      }
+    });
+  });
+  
+  saveData();
+  renderAll();
+  showToast('🗑️ Module deleted');
+}
+
+// ============================================================
+// 7. DATA PERSISTENCE
+// ============================================================
+
+function saveData() {
+  try {
+    const data = {
+      modules: modules,
+      progress: progress,
+      nextModuleId: nextModuleId
+    };
+    localStorage.setItem('os_tracker_data', JSON.stringify(data));
+  } catch (e) {
+    console.error('Save error:', e);
+  }
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem('os_tracker_data');
+    if (raw) {
+      const data = JSON.parse(raw);
+      modules = data.modules || modules;
+      progress = data.progress || progress;
+      nextModuleId = data.nextModuleId || nextModuleId;
+      
+      // Ensure all submodules have progress entries
+      modules.forEach(module => {
+        module.submodules.forEach((sub, index) => {
+          const key = `${module.id}-${index}`;
+          ['user1', 'user2'].forEach(user => {
+            if (!progress[user]) progress[user] = {};
+            if (!progress[user][key]) {
+              progress[user][key] = { status: 'pending', completedDate: null };
+            }
+          });
+        });
+      });
+      
+      return true;
+    }
+  } catch (e) {
+    console.error('Load error:', e);
+  }
+  return false;
+}
+
+// ============================================================
+// 8. TOAST NOTIFICATION
+// ============================================================
+
+let toastTimeout;
+
+function showToast(message, isError = false) {
+  toast.textContent = message;
+  toast.className = 'toast show' + (isError ? ' error' : '');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    toast.className = 'toast';
+  }, 3000);
+}
+
+// ============================================================
+// 9. AUTHENTICATION
+// ============================================================
+
+function login(username, password) {
+  const user = USERS[username];
+  if (user && user.password === password) {
+    currentUser = username;
+    localStorage.setItem('os_tracker_user', username);
+    return true;
+  }
+  return false;
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('os_tracker_user');
+  loginPage.style.display = 'flex';
+  appShell.style.display = 'none';
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+}
+
+// ============================================================
+// 10. EVENT LISTENERS
+// ============================================================
+
+// Login
+loginForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const username = document.getElementById('username').value.trim().toLowerCase();
+  const password = document.getElementById('password').value.trim();
+  
+  if (login(username, password)) {
+    errorMessage.classList.remove('show');
+    loginPage.style.display = 'none';
+    appShell.style.display = 'block';
+    document.getElementById('userBadge').textContent = `👤 ${USERS[currentUser].name}`;
+    renderAll();
+  } else {
+    errorMessage.classList.add('show');
+  }
+});
+
+// Logout
+logoutBtn.addEventListener('click', logout);
+
+// Add Module
+addModuleForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!currentUser) return;
+  
+  const name = document.getElementById('moduleName').value.trim();
+  const lectures = parseInt(document.getElementById('moduleLectures').value);
+  
+  if (name && lectures > 0) {
+    const newModule = {
+      id: nextModuleId++,
+      name: name,
+      lectures: lectures,
+      submodules: ['Add your first sub-topic here']
+    };
+    
+    modules.push(newModule);
+    
+    // Initialize progress for both users
+    ['user1', 'user2'].forEach(user => {
+      const key = `${newModule.id}-0`;
+      if (!progress[user]) progress[user] = {};
+      progress[user][key] = { status: 'pending', completedDate: null };
+    });
+    
+    saveData();
+    renderAll();
+    document.getElementById('moduleName').value = '';
+    document.getElementById('moduleLectures').value = '';
+    showToast('📚 Module added!');
+  }
+});
+
+// Filters
+filterStatus.addEventListener('change', (e) => {
+  currentFilter = e.target.value;
+  renderModules();
+});
+
+searchModule.addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  renderModules();
+});
+
+// ============================================================
+// 11. INIT
+// ============================================================
+
+function init() {
+  loadData();
+  
+  const savedUser = localStorage.getItem('os_tracker_user');
+  if (savedUser && USERS[savedUser]) {
+    currentUser = savedUser;
+    loginPage.style.display = 'none';
+    appShell.style.display = 'block';
+    document.getElementById('userBadge').textContent = `👤 ${USERS[currentUser].name}`;
+    renderAll();
+  } else {
+    loginPage.style.display = 'flex';
+    appShell.style.display = 'none';
+  }
+}
+
+// Start the app
+init();
+
+// Auto-save every 30 seconds
+setInterval(saveData, 30000);
+
+// Auto-refresh every minute
+setInterval(() => {
+  if (currentUser) renderAll();
+}, 60000);
+
+console.log('🚀 OS Learning Tracker initialized!');
+console.log('🔑 Demo: user1/user123 or user2/user123');
+console.log('📚 Based on your OS Syllabus with Modules & Submodules');
+</script>
+
+</body>
+</html>
