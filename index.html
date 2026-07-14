@@ -1,1595 +1,687 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learning Challenge Tracker - Syllabus</title>
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: #f0f2f5;
-  min-height: 100vh;
-}
-
-/* Login Page */
-.login-container {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-.login-box {
-  background: white;
-  padding: 40px;
-  border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-  width: 100%;
-  max-width: 400px;
-}
-
-.login-box h1 {
-  text-align: center;
-  color: #333;
-  margin-bottom: 5px;
-}
-
-.login-box .subtitle {
-  text-align: center;
-  color: #666;
-  margin-bottom: 30px;
-  font-size: 14px;
-}
-
-.form-group {
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 5px;
-  color: #555;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 12px 15px;
-  border: 2px solid #e0e0e0;
-  border-radius: 10px;
-  font-size: 16px;
-  transition: border-color 0.3s;
-}
-
-.form-group input:focus {
-  outline: none;
-  border-color: #667eea;
-}
-
-.btn-primary {
-  width: 100%;
-  padding: 14px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
-}
-
-.error-msg {
-  color: #e74c3c;
-  background: #fde8e8;
-  padding: 10px;
-  border-radius: 8px;
-  margin-bottom: 15px;
-  text-align: center;
-  display: none;
-}
-
-.error-msg.show {
-  display: block;
-}
-
-.credentials-hint {
-  margin-top: 20px;
-  padding: 15px;
-  background: #f8f9fa;
-  border-radius: 10px;
-  font-size: 14px;
-  text-align: center;
-}
-
-/* App Shell */
-#appShell {
-  display: none;
-}
-
-/* Navbar */
-.navbar {
-  background: white;
-  padding: 15px 30px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.nav-brand {
-  font-size: 20px;
-  font-weight: 700;
-  color: #667eea;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.user-badge {
-  background: #667eea;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 14px;
-}
-
-.btn-logout {
-  background: #e74c3c;
-  color: white;
-  border: none;
-  padding: 8px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background 0.3s;
-}
-
-.btn-logout:hover {
-  background: #c0392b;
-}
-
-/* Main Content */
-.main-content {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 30px;
-}
-
-/* Welcome Section */
-.welcome-section {
-  background: white;
-  padding: 30px;
-  border-radius: 15px;
-  margin-bottom: 30px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
-
-.welcome-section h2 {
-  color: #333;
-  margin-bottom: 10px;
-}
-
-.welcome-section p {
-  color: #666;
-}
-
-/* Battle Bar */
-.battle-section {
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  margin-bottom: 30px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
-
-.battle-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
-
-.battle-name {
-  font-weight: 700;
-  font-size: 18px;
-}
-
-.battle-name.you {
-  color: #667eea;
-}
-
-.battle-name.rival {
-  color: #f5576c;
-}
-
-.battle-vs {
-  font-weight: 700;
-  color: #764ba2;
-  font-size: 18px;
-}
-
-.battle-track {
-  height: 35px;
-  background: #e9ecef;
-  border-radius: 20px;
-  overflow: hidden;
-  display: flex;
-  position: relative;
-}
-
-.battle-fill {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-weight: 700;
-  font-size: 14px;
-  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.battle-fill.you-fill {
-  background: linear-gradient(90deg, #667eea, #764ba2);
-}
-
-.battle-fill.rival-fill {
-  background: linear-gradient(90deg, #f093fb, #f5576c);
-}
-
-.battle-divider {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: rgba(255,255,255,0.6);
-}
-
-/* Stats Grid */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 15px;
-  margin-bottom: 30px;
-}
-
-.stat-card {
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  text-align: center;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-  transition: transform 0.3s;
-}
-
-.stat-card:hover {
-  transform: translateY(-5px);
-}
-
-.stat-number {
-  font-size: 32px;
-  font-weight: 700;
-  display: block;
-}
-
-.stat-number.primary {
-  color: #667eea;
-}
-.stat-number.success {
-  color: #27ae60;
-}
-.stat-number.warning {
-  color: #f39c12;
-}
-.stat-number.danger {
-  color: #e74c3c;
-}
-.stat-number.info {
-  color: #3498db;
-}
-
-.stat-label {
-  color: #888;
-  font-size: 14px;
-  margin-top: 5px;
-}
-
-/* Modules Section */
-.modules-section {
-  background: white;
-  padding: 25px;
-  border-radius: 15px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.section-header h3 {
-  color: #333;
-}
-
-.add-module-form {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.add-module-form input,
-.add-module-form select {
-  padding: 10px 15px;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
-  font-size: 14px;
-  transition: border-color 0.3s;
-}
-
-.add-module-form input:focus,
-.add-module-form select:focus {
-  outline: none;
-  border-color: #667eea;
-}
-
-.btn-add {
-  padding: 10px 20px;
-  background: #27ae60;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.btn-add:hover {
-  background: #219a52;
-}
-
-.btn-add-sub {
-  padding: 6px 14px;
-  background: #3498db;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.btn-add-sub:hover {
-  background: #2980b9;
-}
-
-/* Filters */
-.filters {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.filters select,
-.filters input {
-  padding: 8px 12px;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-/* Module Cards */
-.modules-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-.module-card {
-  background: #f8f9fa;
-  border-radius: 12px;
-  border-left: 5px solid #667eea;
-  padding: 20px;
-  transition: all 0.3s;
-}
-
-.module-card.completed {
-  border-left-color: #27ae60;
-  background: #f0faf4;
-}
-
-.module-card .module-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 15px;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.module-card .module-info {
-  flex: 1;
-}
-
-.module-card .module-name {
-  font-size: 18px;
-  font-weight: 700;
-  color: #333;
-}
-
-.module-card .module-subject {
-  color: #888;
-  font-size: 14px;
-  margin-top: 2px;
-}
-
-.module-card .module-lectures {
-  color: #999;
-  font-size: 13px;
-  margin-top: 2px;
-}
-
-.module-card .module-stats {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.module-card .module-progress {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 150px;
-}
-
-.module-card .module-progress-bar {
-  flex: 1;
-  height: 8px;
-  background: #e9ecef;
-  border-radius: 4px;
-  overflow: hidden;
-  min-width: 80px;
-}
-
-.module-card .module-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #667eea, #764ba2);
-  transition: width 0.5s ease;
-  border-radius: 4px;
-}
-
-.module-card .module-progress-text {
-  font-weight: 700;
-  font-size: 14px;
-  color: #667eea;
-  min-width: 45px;
-}
-
-.module-card .module-status {
-  font-size: 13px;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 12px;
-}
-
-.module-card .module-status.completed {
-  color: #27ae60;
-  background: #e8f5e9;
-}
-
-.module-card .module-status.in-progress {
-  color: #f39c12;
-  background: #fff3e0;
-}
-
-.module-card .module-status.pending {
-  color: #999;
-  background: #f5f5f5;
-}
-
-.module-card .module-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.btn-delete-module {
-  padding: 6px 14px;
-  background: #e74c3c;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.btn-delete-module:hover {
-  background: #c0392b;
-}
-
-/* Submodules */
-.submodules {
-  margin-top: 15px;
-  padding-top: 15px;
-  border-top: 1px solid #e9ecef;
-}
-
-.submodule-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 12px;
-  margin-bottom: 8px;
-  background: white;
-  border-radius: 8px;
-  transition: all 0.3s;
-  border-left: 3px solid #e9ecef;
-}
-
-.submodule-item.completed {
-  border-left-color: #27ae60;
-  background: #f0faf4;
-}
-
-.submodule-item.in-progress {
-  border-left-color: #f39c12;
-  background: #fff8e1;
-}
-
-.submodule-item .submodule-name {
-  font-size: 14px;
-  color: #333;
-  flex: 1;
-}
-
-.submodule-item .submodule-status {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 2px 10px;
-  border-radius: 10px;
-  margin: 0 10px;
-}
-
-.submodule-item .submodule-status.completed {
-  color: #27ae60;
-  background: #e8f5e9;
-}
-
-.submodule-item .submodule-status.in-progress {
-  color: #f39c12;
-  background: #fff3e0;
-}
-
-.submodule-item .submodule-status.pending {
-  color: #999;
-  background: #f5f5f5;
-}
-
-.submodule-item .submodule-actions {
-  display: flex;
-  gap: 5px;
-}
-
-.btn-complete-sub {
-  padding: 4px 12px;
-  background: #27ae60;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.btn-complete-sub:hover {
-  background: #219a52;
-}
-
-.btn-complete-sub.completed {
-  background: #95a5a6;
-  cursor: not-allowed;
-}
-
-.btn-progress-sub {
-  padding: 4px 12px;
-  background: #f39c12;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.btn-progress-sub:hover {
-  background: #d68910;
-}
-
-.btn-delete-sub {
-  padding: 4px 10px;
-  background: #e74c3c;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.btn-delete-sub:hover {
-  background: #c0392b;
-}
-
-.add-sub-form {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-  flex-wrap: wrap;
-}
-
-.add-sub-form input {
-  flex: 1;
-  padding: 8px 12px;
-  border: 2px solid #e0e0e0;
-  border-radius: 6px;
-  font-size: 13px;
-  min-width: 200px;
-}
-
-.add-sub-form input:focus {
-  outline: none;
-  border-color: #667eea;
-}
-
-/* Toast Notification */
-.toast {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  background: #27ae60;
-  color: white;
-  padding: 15px 25px;
-  border-radius: 10px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-  transform: translateY(100px);
-  opacity: 0;
-  transition: all 0.4s ease;
-  z-index: 1000;
-  max-width: 400px;
-}
-
-.toast.show {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.toast.error {
-  background: #e74c3c;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .navbar {
-    padding: 12px 20px;
-    flex-wrap: wrap;
-  }
-  
-  .main-content {
-    padding: 15px;
-  }
-  
-  .add-module-form {
-    flex-direction: column;
-  }
-  
-  .add-module-form input,
-  .add-module-form select,
-  .btn-add {
-    width: 100%;
-  }
-  
-  .battle-header {
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-  }
-  
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .module-card .module-header {
-    flex-direction: column;
-  }
-  
-  .module-card .module-stats {
-    width: 100%;
-  }
-  
-  .module-card .module-progress {
-    flex: 1;
-  }
-  
-  .submodule-item {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  
-  .submodule-item .submodule-name {
-    width: 100%;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnOS · Challenge Tracker</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background: #f4f6fb; min-height: 100vh; transition: background 0.3s, color 0.3s; }
+    .glass { background: rgba(255,255,255,0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+    .dark .glass { background: rgba(20,22,36,0.7); border-color: rgba(255,255,255,0.05); }
+    .dark body { background: #0f111e; color: #eef1f8; }
+    .dark .stat-card, .dark .welcome-section, .dark .battle-section, .dark .modules-section, .dark .module-card, .dark .trash-section { background: #1a1d2e; color: #eef1f8; }
+    .dark .module-card { background: #22263a; }
+    .dark .submodule-item { background: #2a2f46; }
+    .dark input, .dark select, .dark textarea { background: #2a2f46; border-color: #3d435e; color: #fff; }
+    .dark .trash-item { background: #2a2f46; }
+    .dark .attachment-link { background: #312e81; color: #a5b4fc; }
+
+    .login-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #6366f1, #8b5cf6); }
+    .login-box { width: 100%; max-width: 400px; padding: 2.5rem 2rem; border-radius: 2rem; background: rgba(255,255,255,0.85); backdrop-filter: blur(16px); box-shadow: 0 25px 60px rgba(0,0,0,0.2); }
+    .dark .login-box { background: rgba(20,22,36,0.9); color: #fff; }
+    .login-box h1 { font-weight: 700; font-size: 1.8rem; }
+    .login-box .subtitle { opacity: 0.7; margin-bottom: 1.8rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .form-group input { width: 100%; padding: 0.8rem 1rem; border-radius: 1rem; border: 1px solid #d1d5db; background: white; }
+    .dark .form-group input { background: #2a2f46; border-color: #3d435e; color: #fff; }
+    .btn-primary { width: 100%; padding: 0.9rem; border: none; border-radius: 1.2rem; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; font-weight: 700; font-size: 1rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+    .btn-primary:hover { transform: scale(1.01); box-shadow: 0 12px 30px rgba(99,102,241,0.4); }
+    .credentials-hint { margin-top: 1.5rem; padding: 1rem; background: #f1f5f9; border-radius: 1rem; font-size: 0.85rem; text-align: center; }
+    .dark .credentials-hint { background: #1e2238; }
+    .error-msg { background: #fee2e2; color: #b91c1c; padding: 0.7rem; border-radius: 1rem; display: none; margin-bottom: 1rem; }
+    .error-msg.show { display: block; }
+
+    #appShell { display: none; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 2rem; background: rgba(255,255,255,0.7); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.03); position: sticky; top: 0; z-index: 40; }
+    .dark .navbar { background: rgba(15,17,30,0.8); border-color: #2a2f46; }
+    .nav-brand { font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+    .nav-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .user-badge { background: #6366f1; padding: 0.4rem 1.2rem; border-radius: 2rem; color: white; font-weight: 600; font-size: 0.85rem; }
+    .btn-logout { background: #ef4444; border: none; color: white; padding: 0.4rem 1.2rem; border-radius: 2rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn-logout:hover { background: #dc2626; }
+    .btn-reset { background: #f59e0b; border: none; color: white; padding: 0.4rem 1.2rem; border-radius: 2rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn-reset:hover { background: #d97706; }
+    .main-content { max-width: 1440px; margin: 0 auto; padding: 1.5rem 2rem; }
+
+    .theme-toggle { background: transparent; border: 1px solid #d1d5db; border-radius: 2rem; padding: 0.3rem 0.8rem; cursor: pointer; font-size: 1.1rem; transition: 0.2s; }
+    .dark .theme-toggle { border-color: #3d435e; }
+
+    .welcome-section, .battle-section, .modules-section, .trash-section { background: white; border-radius: 1.5rem; padding: 1.5rem; margin-bottom: 1.5rem; transition: background 0.2s; }
+    .dark .welcome-section, .dark .battle-section, .dark .modules-section, .dark .trash-section { background: #1a1d2e; }
+    .welcome-section h2 { font-weight: 700; }
+    .welcome-section p { opacity: 0.7; }
+
+    .battle-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .battle-name { font-weight: 700; }
+    .battle-name.you { color: #6366f1; }
+    .battle-name.rival { color: #f472b6; }
+    .battle-vs { font-weight: 700; color: #8b5cf6; }
+    .battle-track { height: 2.2rem; background: #e9ecf5; border-radius: 2rem; overflow: hidden; display: flex; position: relative; margin-top: 0.8rem; }
+    .dark .battle-track { background: #2a2f46; }
+    .battle-fill { height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: white; transition: width 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .battle-fill.you-fill { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
+    .battle-fill.rival-fill { background: linear-gradient(90deg, #f472b6, #ec4899); }
+    .battle-divider { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.5); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card { background: white; padding: 1.2rem; border-radius: 1.2rem; text-align: center; transition: 0.2s; }
+    .dark .stat-card { background: #1a1d2e; }
+    .stat-number { font-size: 2rem; font-weight: 700; display: block; }
+    .stat-number.primary { color: #6366f1; }
+    .stat-number.success { color: #22c55e; }
+    .stat-number.warning { color: #f59e0b; }
+    .stat-number.danger { color: #ef4444; }
+    .stat-number.info { color: #3b82f6; }
+    .stat-label { opacity: 0.6; font-size: 0.8rem; }
+
+    .filters { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .filters select, .filters input { padding: 0.5rem 1rem; border-radius: 2rem; border: 1px solid #d1d5db; background: white; font-size: 0.9rem; }
+    .dark .filters select, .dark .filters input { background: #2a2f46; border-color: #3d435e; color: #fff; }
+
+    .module-card { background: #f8fafc; border-radius: 1.2rem; padding: 1.2rem 1.5rem; margin-bottom: 1.2rem; border-left: 5px solid #6366f1; transition: 0.2s; }
+    .dark .module-card { background: #22263a; }
+    .module-card.completed { border-left-color: #22c55e; background: #f0fdf4; }
+    .dark .module-card.completed { background: #1a2e22; }
+    .module-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.8rem; }
+    .module-name { font-weight: 700; font-size: 1.1rem; }
+    .module-subject { opacity: 0.6; font-size: 0.85rem; }
+    .module-stats { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .module-progress { display: flex; align-items: center; gap: 0.5rem; min-width: 120px; }
+    .module-progress-bar { flex: 1; height: 6px; background: #e2e8f0; border-radius: 4px; overflow: hidden; min-width: 60px; }
+    .dark .module-progress-bar { background: #3d435e; }
+    .module-progress-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); transition: width 0.4s; border-radius: 4px; }
+    .module-progress-text { font-weight: 700; font-size: 0.8rem; color: #6366f1; min-width: 40px; }
+    .module-status { font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.8rem; border-radius: 2rem; }
+    .module-status.completed { background: #dcfce7; color: #16a34a; }
+    .module-status.in-progress { background: #fef3c7; color: #d97706; }
+    .module-status.pending { background: #f1f5f9; color: #64748b; }
+    .dark .module-status.pending { background: #2a2f46; color: #94a3b8; }
+
+    .submodules { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+    .dark .submodules { border-color: #2a2f46; }
+    .submodule-item { display: flex; flex-wrap: wrap; align-items: center; padding: 0.6rem 0.8rem; background: white; border-radius: 0.8rem; margin-bottom: 0.6rem; border-left: 3px solid #e2e8f0; transition: 0.15s; gap: 0.4rem; }
+    .dark .submodule-item { background: #2a2f46; border-color: #3d435e; }
+    .submodule-item.completed { border-left-color: #22c55e; background: #f0fdf4; }
+    .dark .submodule-item.completed { background: #1a2e22; }
+    .submodule-item.in-progress { border-left-color: #f59e0b; background: #fffbeb; }
+    .dark .submodule-item.in-progress { background: #2d2a1a; }
+    .submodule-name { flex: 1; font-size: 0.9rem; min-width: 120px; }
+    .submodule-status { font-size: 0.7rem; font-weight: 600; padding: 0.1rem 0.7rem; border-radius: 2rem; }
+    .submodule-status.completed { background: #dcfce7; color: #16a34a; }
+    .submodule-status.in-progress { background: #fef3c7; color: #d97706; }
+    .submodule-status.pending { background: #f1f5f9; color: #64748b; }
+    .submodule-actions { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; }
+    .btn-icon { background: transparent; border: none; cursor: pointer; font-size: 1rem; padding: 0.2rem 0.4rem; border-radius: 0.4rem; transition: 0.15s; }
+    .btn-icon:hover { background: #e2e8f0; }
+    .dark .btn-icon:hover { background: #3d435e; }
+    .btn-icon.disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-icon.disabled:hover { background: transparent; }
+    .btn-add-sub { background: #3b82f6; color: white; border: none; border-radius: 2rem; padding: 0.3rem 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn-add-sub:hover { background: #2563eb; }
+    .btn-add-sub.disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-add-sub.disabled:hover { background: #3b82f6; }
+    .add-sub-form { display: flex; gap: 0.5rem; margin-top: 0.8rem; flex-wrap: wrap; }
+    .add-sub-form input { flex: 1; padding: 0.4rem 0.8rem; border-radius: 2rem; border: 1px solid #d1d5db; background: white; min-width: 150px; }
+    .dark .add-sub-form input { background: #2a2f46; border-color: #3d435e; color: #fff; }
+    .btn-delete-module { background: transparent; border: none; color: #ef4444; font-weight: 600; cursor: pointer; }
+    .btn-delete-module.disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .trash-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 1rem; background: #f1f5f9; border-radius: 0.8rem; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem; }
+    .dark .trash-item { background: #2a2f46; }
+    .trash-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+
+    .attachments { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .attachment-link { background: #eef2ff; padding: 0.2rem 0.6rem; border-radius: 2rem; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.3rem; color: #4f46e5; text-decoration: none; }
+    .dark .attachment-link { background: #312e81; color: #a5b4fc; }
+    .attachment-img { max-width: 60px; max-height: 60px; border-radius: 0.5rem; object-fit: cover; border: 1px solid #e2e8f0; cursor: pointer; }
+    .add-attachment-form { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; margin-top: 0.3rem; }
+    .add-attachment-form input { padding: 0.2rem 0.6rem; border-radius: 2rem; border: 1px solid #d1d5db; font-size: 0.75rem; background: white; }
+    .dark .add-attachment-form input { background: #2a2f46; border-color: #3d435e; color: #fff; }
+
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: #1e293b; color: white; padding: 0.8rem 1.5rem; border-radius: 1.2rem; box-shadow: 0 12px 40px rgba(0,0,0,0.2); transform: translateY(80px); opacity: 0; transition: 0.3s ease; z-index: 999; pointer-events: none; }
+    .toast.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .toast.error { background: #b91c1c; }
+
+    @media (max-width: 640px) { .main-content { padding: 1rem; } .navbar { padding: 0.6rem 1rem; flex-wrap: wrap; } .stats-grid { grid-template-columns: repeat(2,1fr); } .module-header { flex-direction: column; } .battle-header { justify-content: center; } }
+  </style>
 </head>
 <body>
-
-<!-- ======================= LOGIN PAGE ======================= -->
-<div id="loginPage" class="login-container">
-  <div class="login-box">
-    <h1>📚 OS Learning Challenge</h1>
-    <p class="subtitle">Master Operating Systems with your learning partner</p>
-    
-    <form id="loginForm">
-      <div class="form-group">
-        <label for="username">Username</label>
-        <input type="text" id="username" placeholder="user1 or user2" required>
-      </div>
-      
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Enter password" required>
-      </div>
-      
-      <div id="errorMessage" class="error-msg">
-        ❌ Invalid username or password
-      </div>
-      
-      <button type="submit" class="btn-primary">🚀 Enter Challenge</button>
-    </form>
-    
-    <div class="credentials-hint">
-      <strong>Demo Credentials:</strong><br>
-      <span style="color:#667eea;font-weight:600;">user1</span> / <span style="color:#e74c3c;font-weight:600;">user123</span> 
-      &nbsp;·&nbsp; 
-      <span style="color:#667eea;font-weight:600;">user2</span> / <span style="color:#e74c3c;font-weight:600;">user123</span>
+  <div id="loginPage" class="login-container">
+    <div class="login-box glass">
+      <h1>📚 LearnOS</h1>
+      <p class="subtitle">Master Operating Systems · Challenge mode</p>
+      <form id="loginForm">
+        <div class="form-group"><label>Username</label><input type="text" id="username" placeholder="user1 / user2" value="user1"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="password" placeholder="••••••••" value="user123"></div>
+        <div id="errorMessage" class="error-msg">❌ Invalid credentials</div>
+        <button type="submit" class="btn-primary">🚀 Enter Challenge</button>
+      </form>
+      <div class="credentials-hint"><strong>Demo:</strong> user1 / user123 · user2 / user123</div>
     </div>
   </div>
-</div>
 
-<!-- ======================= APP SHELL ======================= -->
-<div id="appShell">
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="nav-brand">📚 Challenge Tracker</div>
-    <div class="nav-right">
-      <span class="user-badge" id="userBadge">👤 User</span>
-      <button class="btn-logout" id="logoutBtn">Logout</button>
-    </div>
-  </nav>
-  
-  <!-- Main Content -->
-  <div class="main-content">
-    <!-- Welcome -->
-    <div class="welcome-section">
-      <h2 id="welcomeMsg">Welcome back! 👋</h2>
-      <p id="userStats">Complete all sub-topics in each module to mark it as completed</p>
-    </div>
-    
-    <!-- Battle Bar -->
-    <div class="battle-section">
-      <div class="battle-header">
-        <span class="battle-name you" id="battleYou">You</span>
-        <span class="battle-vs">⚔️ VS</span>
-        <span class="battle-name rival" id="battleRival">Rival</span>
+  <div id="appShell">
+    <nav class="navbar glass">
+      <div class="nav-brand">📚 Challenge Tracker</div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌓</button>
+        <button class="btn-reset" onclick="resetAllData()">🔄 Reset</button>
+        <span class="user-badge" id="userBadge">👤 User</span>
+        <button class="btn-logout" id="logoutBtn">Logout</button>
       </div>
-      <div class="battle-track">
-        <div class="battle-fill you-fill" id="battleFillLeft">0%</div>
-        <div class="battle-divider"></div>
-        <div class="battle-fill rival-fill" id="battleFillRight">0%</div>
+    </nav>
+    <div class="main-content">
+      <div class="welcome-section glass"><h2 id="welcomeMsg">👋 Welcome</h2><p id="userStats">Complete all sub-topics to finish modules.</p></div>
+      <div class="battle-section glass">
+        <div class="battle-header"><span class="battle-name you" id="battleYou">You</span><span class="battle-vs">⚔️ VS</span><span class="battle-name rival" id="battleRival">Rival</span></div>
+        <div class="battle-track"><div class="battle-fill you-fill" id="battleFillLeft">0%</div><div class="battle-divider"></div><div class="battle-fill rival-fill" id="battleFillRight">0%</div></div>
       </div>
-    </div>
-    
-    <!-- Stats -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <span class="stat-number primary" id="statModules">0</span>
-        <span class="stat-label">📚 Total Modules</span>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card glass"><span class="stat-number primary" id="statModules">0</span><span class="stat-label">📚 Modules</span></div>
+        <div class="stat-card glass"><span class="stat-number success" id="statCompletedModules">0</span><span class="stat-label">✅ Completed</span></div>
+        <div class="stat-card glass"><span class="stat-number warning" id="statSubtopics">0</span><span class="stat-label">📝 Sub-topics</span></div>
+        <div class="stat-card glass"><span class="stat-number success" id="statCompletedSubtopics">0</span><span class="stat-label">✅ Done</span></div>
+        <div class="stat-card glass"><span class="stat-number primary" id="statProgress">0%</span><span class="stat-label">📊 Progress</span></div>
+        <div class="stat-card glass"><span class="stat-number danger" id="statRivalProgress">0%</span><span class="stat-label">👤 Rival</span></div>
       </div>
-      <div class="stat-card">
-        <span class="stat-number success" id="statCompletedModules">0</span>
-        <span class="stat-label">✅ Completed Modules</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-number warning" id="statSubtopics">0</span>
-        <span class="stat-label">📝 Total Sub-topics</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-number success" id="statCompletedSubtopics">0</span>
-        <span class="stat-label">✅ Completed Sub-topics</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-number primary" id="statProgress">0%</span>
-        <span class="stat-label">📊 Your Progress</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-number danger" id="statRivalProgress">0%</span>
-        <span class="stat-label">👤 Rival Progress</span>
-      </div>
-    </div>
-    
-    <!-- Modules -->
-    <div class="modules-section">
-      <div class="section-header">
-        <h3>📋 Operating System Modules</h3>
-        <form class="add-module-form" id="addModuleForm">
-          <input type="text" id="moduleName" placeholder="Module name" required>
-          <input type="number" id="moduleLectures" placeholder="Lectures" min="1" required>
-          <button type="submit" class="btn-add">+ Add Module</button>
-        </form>
-      </div>
-      
-      <!-- Filters -->
-      <div class="filters">
-        <select id="filterStatus">
-          <option value="all">All Status</option>
-          <option value="pending">Pending</option>
-          <option value="in-progress">In Progress</option>
-          <option value="completed">Completed</option>
-        </select>
-        <input type="text" id="searchModule" placeholder="🔍 Search modules...">
-      </div>
-      
-      <!-- Modules Grid -->
-      <div class="modules-grid" id="modulesGrid"></div>
-    </div>
-  </div>
-</div>
 
-<!-- Toast Notification -->
-<div class="toast" id="toast"></div>
-
-<script>
-// ============================================================
-// COMPLETE LEARNING TRACKER WITH MODULES & SUBMODULES
-// ============================================================
-
-// ============================================================
-// 1. DATA LAYER - Based on OS Syllabus
-// ============================================================
-
-// Users
-const USERS = {
-  'user1': { password: 'user123', name: 'Akanksha' },
-  'user2': { password: 'user123', name: 'Vaishnavi' }
-};
-
-// Initial Modules with Submodules (Based on OS Syllabus)
-let modules = [
-  {
-    id: 1,
-    name: 'Introduction to Operating Systems',
-    lectures: 6,
-    submodules: [
-      'Operating Systems Overview - System Overview and Functions',
-      'What does an OS do?',
-      'Operating System Operations',
-      'Operating System Structure',
-      'Protection and Security',
-      'Computing Environments',
-      'Open Source Operating System',
-      'Booting',
-      'Operating System Services',
-      'System Calls, Types of System Calls and their Working'
-    ]
-  },
-  {
-    id: 2,
-    name: 'Processes and Threads',
-    lectures: 6,
-    submodules: [
-      'Process Concept - Processes, Process States, Process Control Block',
-      'Process Scheduling - Scheduling Queues, Schedulers, Context Switch',
-      'Operations on Process - Process Creation with fork(), Process Termination',
-      'Thread Scheduling - Threads, Benefits, Multithreading Models, Thread Libraries'
-    ]
-  },
-  {
-    id: 3,
-    name: 'Process Scheduling',
-    lectures: 7,
-    submodules: [
-      'Basic Concept - CPU-I/O Burst Cycle, Scheduling Criteria',
-      'CPU Scheduler, Preemptive Scheduling, Dispatcher',
-      'Scheduling Algorithms - FCFS',
-      'SJF Scheduling',
-      'Priority Scheduling',
-      'Round-Robin Scheduling',
-      'Multiple Queue Scheduling, Multilevel Feedback Queue Scheduling'
-    ]
-  },
-  {
-    id: 4,
-    name: 'Synchronization',
-    lectures: 5,
-    submodules: [
-      'Background',
-      'Critical Section Problem',
-      'Semaphores: Usage, Implementation',
-      'The Bounded Buffer Problem',
-      'The Reader Writer Problem',
-      'The Dining Philosopher Problem'
-    ]
-  },
-  {
-    id: 5,
-    name: 'Memory Management',
-    lectures: 12,
-    submodules: [
-      'Background - Basic Hardware, Address Binding',
-      'Logical Versus Physical Address Space',
-      'Dynamic Loading, Dynamic Linking and Shared Libraries',
-      'Swapping',
-      'Contiguous Memory Allocation - Memory Mapping and Protection',
-      'Memory Allocation, Fragmentation',
-      'Paging - Basic Method, Hardware Support',
-      'Protection, Shared Pages',
-      'Segmentation - Basic Concept, Hardware',
-      'Virtual Memory Management - Background, Demand Paging',
-      'Performance of Demand Paging',
-      'Page Replacement - FIFO, Optimal, LRU, MFU'
-    ]
-  },
-  {
-    id: 6,
-    name: 'Process Deadlocks',
-    lectures: 7,
-    submodules: [
-      'System Model',
-      'Deadlock Characterization - Necessary Conditions',
-      'Resource Allocation Graph',
-      'Deadlock Prevention and Avoidance - Safe State',
-      'Resource Allocation Graph Algorithm, Banker\'s Algorithm',
-      'Deadlock Detection',
-      'Recovery from Deadlock - Process Termination, Resource Preemption'
-    ]
-  },
-  {
-    id: 7,
-    name: 'File System Management',
-    lectures: 6,
-    submodules: [
-      'File Concept, File Attributes, File Operations',
-      'Access Methods - Sequential, Direct',
-      'Directory Overview, Single Level Directory, Two Level Directory',
-      'Tree Structure Directory, Acyclic Graph Directory',
-      'Allocation Methods - Contiguous, Linked, Indexed Allocation',
-      'Free Space Management - Bit Vector, Linked list, Grouping'
-    ]
-  },
-  {
-    id: 8,
-    name: 'Disk Scheduling',
-    lectures: 4,
-    submodules: [
-      'Overview, Disk Structure',
-      'Disk Scheduling, FCFS Scheduling',
-      'SSTF Scheduling',
-      'SCAN Scheduling, LOOK Scheduling, Disk Management'
-    ]
-  },
-  {
-    id: 9,
-    name: 'Distributed Operating Systems',
-    lectures: 11,
-    submodules: [
-      'What is a Distributed System, Design Goals',
-      'Types of Distributed Systems',
-      'Architectural Styles - Layered, Object-based',
-      'Resource-Centered Architectures',
-      'System Architecture - Centralized Organization',
-      'Decentralized Organizations, Peer-to-Peer Systems',
-      'Hybrid Architectures',
-      'Network File System (NFS)',
-      'Web-based Distributed Systems'
-    ]
-  },
-  {
-    id: 10,
-    name: 'Mobile Operating Systems',
-    lectures: 7,
-    submodules: [
-      'Introduction',
-      'Features',
-      'Special Constraints and Requirements',
-      'Special Service Requirements',
-      'ARM and Intel architectures - Power Management',
-      'Mobile OS Architectures - Underlying OS, Kernel Structure',
-      'Runtime Issues, Approaches to Power Management',
-      'Commercial Mobile OS - Windows Mobile, iPhone OS (iOS), Android',
-      'Comparative Study - Palm OS, Android, Symbian OS, Blackberry OS, Apple iOS'
-    ]
-  }
-];
-
-let nextModuleId = 11;
-
-// Progress tracking for submodules
-let progress = {
-  'user1': {},
-  'user2': {}
-};
-
-// Initialize progress for all submodules
-function initProgress() {
-  modules.forEach(module => {
-    ['user1', 'user2'].forEach(user => {
-      if (!progress[user]) progress[user] = {};
-      
-      module.submodules.forEach((sub, index) => {
-        const key = `${module.id}-${index}`;
-        if (!progress[user][key]) {
-          progress[user][key] = {
-            status: 'pending', // pending, in-progress, completed
-            completedDate: null
-          };
-        }
-      });
-    });
-  });
-}
-
-initProgress();
-
-// ============================================================
-// 2. STATE
-// ============================================================
-
-let currentUser = null;
-let currentFilter = 'all';
-let searchQuery = '';
-
-// ============================================================
-// 3. DOM REFERENCES
-// ============================================================
-
-const loginPage = document.getElementById('loginPage');
-const appShell = document.getElementById('appShell');
-const loginForm = document.getElementById('loginForm');
-const usernameInput = document.getElementById('username');
-const passwordInput = document.getElementById('password');
-const errorMessage = document.getElementById('errorMessage');
-const logoutBtn = document.getElementById('logoutBtn');
-const modulesGrid = document.getElementById('modulesGrid');
-const addModuleForm = document.getElementById('addModuleForm');
-const filterStatus = document.getElementById('filterStatus');
-const searchModule = document.getElementById('searchModule');
-const toast = document.getElementById('toast');
-
-// ============================================================
-// 4. UTILITY FUNCTIONS
-// ============================================================
-
-function getToday() {
-  return new Date().toDateString();
-}
-
-function getModuleProgress(user, module) {
-  let total = module.submodules.length;
-  let completed = 0;
-  let inProgress = 0;
-  
-  module.submodules.forEach((sub, index) => {
-    const key = `${module.id}-${index}`;
-    if (progress[user] && progress[user][key]) {
-      const status = progress[user][key].status;
-      if (status === 'completed') completed++;
-      else if (status === 'in-progress') inProgress++;
-    }
-  });
-  
-  return {
-    total,
-    completed,
-    inProgress,
-    pending: total - completed - inProgress,
-    percentage: total > 0 ? Math.round((completed / total) * 100) : 0,
-    isComplete: total > 0 && completed === total
-  };
-}
-
-function getUserProgress(user) {
-  let totalSubmodules = 0;
-  let completedSubmodules = 0;
-  let completedModules = 0;
-  
-  modules.forEach(module => {
-    const progress = getModuleProgress(user, module);
-    totalSubmodules += progress.total;
-    completedSubmodules += progress.completed;
-    if (progress.isComplete) completedModules++;
-  });
-  
-  return {
-    totalSubmodules,
-    completedSubmodules,
-    completedModules,
-    totalModules: modules.length,
-    percentage: totalSubmodules > 0 ? Math.round((completedSubmodules / totalSubmodules) * 100) : 0
-  };
-}
-
-function getFilteredModules() {
-  let filtered = [...modules];
-  
-  if (searchQuery) {
-    const q = searchQuery.toLowerCase();
-    filtered = filtered.filter(m => 
-      m.name.toLowerCase().includes(q) ||
-      m.submodules.some(s => s.toLowerCase().includes(q))
-    );
-  }
-  
-  if (currentFilter !== 'all') {
-    filtered = filtered.filter(m => {
-      const prog = getModuleProgress(currentUser, m);
-      if (currentFilter === 'completed') return prog.isComplete;
-      if (currentFilter === 'in-progress') return !prog.isComplete && prog.completed > 0;
-      if (currentFilter === 'pending') return prog.completed === 0;
-      return true;
-    });
-  }
-  
-  return filtered;
-}
-
-// ============================================================
-// 5. RENDER FUNCTIONS
-// ============================================================
-
-function renderBattleBar() {
-  const userProg = getUserProgress(currentUser);
-  const rival = currentUser === 'user1' ? 'user2' : 'user1';
-  const rivalProg = getUserProgress(rival);
-  
-  const total = userProg.percentage + rivalProg.percentage;
-  const leftPct = total > 0 ? (userProg.percentage / total) * 100 : 50;
-  const rightPct = total > 0 ? (rivalProg.percentage / total) * 100 : 50;
-  
-  document.getElementById('battleFillLeft').style.width = leftPct + '%';
-  document.getElementById('battleFillLeft').textContent = userProg.percentage + '%';
-  document.getElementById('battleFillRight').style.width = rightPct + '%';
-  document.getElementById('battleFillRight').textContent = rivalProg.percentage + '%';
-  
-  document.getElementById('battleYou').textContent = USERS[currentUser].name;
-  document.getElementById('battleRival').textContent = USERS[rival].name;
-}
-
-function renderStats() {
-  const userProg = getUserProgress(currentUser);
-  const rival = currentUser === 'user1' ? 'user2' : 'user1';
-  const rivalProg = getUserProgress(rival);
-  
-  document.getElementById('statModules').textContent = userProg.totalModules;
-  document.getElementById('statCompletedModules').textContent = userProg.completedModules;
-  document.getElementById('statSubtopics').textContent = userProg.totalSubmodules;
-  document.getElementById('statCompletedSubtopics').textContent = userProg.completedSubmodules;
-  document.getElementById('statProgress').textContent = userProg.percentage + '%';
-  document.getElementById('statRivalProgress').textContent = rivalProg.percentage + '%';
-}
-
-function renderModules() {
-  const filtered = getFilteredModules();
-  
-  if (filtered.length === 0) {
-    modulesGrid.innerHTML = `
-      <div style="text-align:center;padding:40px;color:#999;">
-        📭 No modules found. Add a module to get started!
-      </div>
-    `;
-    return;
-  }
-  
-  modulesGrid.innerHTML = filtered.map(module => {
-    const prog = getModuleProgress(currentUser, module);
-    const statusClass = prog.isComplete ? 'completed' : (prog.completed > 0 ? 'in-progress' : 'pending');
-    const statusText = prog.isComplete ? '✅ Complete' : (prog.completed > 0 ? '🔄 In Progress' : '⏳ Pending');
-    
-    return `
-      <div class="module-card ${statusClass}" data-id="${module.id}">
-        <div class="module-header">
-          <div class="module-info">
-            <div class="module-name">${module.name}</div>
-            <div class="module-subject">📚 ${module.lectures} Lectures</div>
-            <div class="module-lectures">${module.submodules.length} sub-topics</div>
-          </div>
-          <div class="module-stats">
-            <div class="module-progress">
-              <div class="module-progress-bar">
-                <div class="module-progress-fill" style="width:${prog.percentage}%"></div>
-              </div>
-              <span class="module-progress-text">${prog.percentage}%</span>
-            </div>
-            <span class="module-status ${statusClass}">${statusText}</span>
-            <button class="btn-delete-module" onclick="deleteModule(${module.id})">🗑️</button>
+      <div class="trash-section glass" id="trashSection">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem;">
+          <h3 style="display:flex;align-items:center;gap:0.5rem;">🗑️ Trash <span id="trashCount" style="font-size:0.8rem;opacity:0.6;"></span></h3>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn-add-sub" onclick="restoreAllTrash()" style="background:#8b5cf6;">Restore All</button>
+            <button class="btn-add-sub" onclick="emptyTrash()" style="background:#ef4444;">Empty Trash</button>
           </div>
         </div>
-        
-        <div class="submodules">
-          ${module.submodules.map((sub, index) => {
-            const key = `${module.id}-${index}`;
-            const subProgress = progress[currentUser][key] || { status: 'pending' };
-            const isCompleted = subProgress.status === 'completed';
-            const isInProgress = subProgress.status === 'in-progress';
-            const subStatusClass = isCompleted ? 'completed' : (isInProgress ? 'in-progress' : 'pending');
-            const subStatusText = isCompleted ? '✅ Done' : (isInProgress ? '🔄 In Progress' : '⏳ Pending');
-            
-            return `
-              <div class="submodule-item ${subStatusClass}">
-                <span class="submodule-name">${sub}</span>
-                <span class="submodule-status ${subStatusClass}">${subStatusText}</span>
-                <div class="submodule-actions">
-                  ${!isCompleted ? `
-                    <button class="btn-progress-sub" onclick="setSubProgress(${module.id}, ${index}, 'in-progress')">🔄</button>
-                    <button class="btn-complete-sub" onclick="setSubProgress(${module.id}, ${index}, 'completed')">✅</button>
-                  ` : `
-                    <button class="btn-complete-sub completed" disabled>✅</button>
-                  `}
-                  <button class="btn-delete-sub" onclick="deleteSubmodule(${module.id}, ${index})">🗑️</button>
-                </div>
-              </div>
-            `;
-          }).join('')}
-          
-          <form class="add-sub-form" onsubmit="addSubmodule(event, ${module.id})">
-            <input type="text" id="subInput_${module.id}" placeholder="Add new sub-topic..." required>
-            <button type="submit" class="btn-add-sub">+ Add Sub-topic</button>
+        <div id="trashList"></div>
+      </div>
+
+      <div class="modules-section glass">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.2rem;">
+          <h3>📋 OS Modules</h3>
+          <form class="add-module-form" id="addModuleForm" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <input type="text" id="moduleName" placeholder="Module name" required style="padding:0.5rem 1rem;border-radius:2rem;border:1px solid #d1d5db;">
+            <input type="number" id="moduleLectures" placeholder="Lectures" min="1" required style="padding:0.5rem 1rem;border-radius:2rem;border:1px solid #d1d5db;width:90px;">
+            <button type="submit" class="btn-add-sub" style="background:#22c55e;">+ Add</button>
           </form>
         </div>
+        <div class="filters">
+          <select id="filterStatus"><option value="all">All Status</option><option value="pending">Pending</option><option value="in-progress">In Progress</option><option value="completed">Completed</option></select>
+          <input type="text" id="searchModule" placeholder="🔍 Search modules...">
+        </div>
+        <div class="modules-grid" id="modulesGrid"></div>
       </div>
-    `;
-  }).join('');
-}
+    </div>
+  </div>
 
-function renderAll() {
-  if (!currentUser) return;
-  
-  document.getElementById('welcomeMsg').textContent = `Welcome, ${USERS[currentUser].name}! 👋`;
-  document.getElementById('userStats').textContent = 
-    `Complete all sub-topics in each module to mark it as completed.`;
-  
-  renderBattleBar();
-  renderStats();
-  renderModules();
-}
+  <div class="toast" id="toast"></div>
 
-// ============================================================
-// 6. ACTION FUNCTIONS
-// ============================================================
-
-function setSubProgress(moduleId, subIndex, status) {
-  if (!currentUser) return;
-  
-  const key = `${moduleId}-${subIndex}`;
-  if (!progress[currentUser][key]) {
-    progress[currentUser][key] = { status: 'pending', completedDate: null };
-  }
-  
-  progress[currentUser][key].status = status;
-  if (status === 'completed') {
-    progress[currentUser][key].completedDate = getToday();
-  }
-  
-  saveData();
-  renderAll();
-  
-  // Check if module is now complete
-  const module = modules.find(m => m.id === moduleId);
-  if (module) {
-    const prog = getModuleProgress(currentUser, module);
-    if (prog.isComplete) {
-      showToast(`🎉 Module "${module.name}" is now complete!`);
-    } else if (status === 'completed') {
-      showToast('✅ Sub-topic completed!');
-    } else if (status === 'in-progress') {
-      showToast('🔄 Sub-topic marked as in progress');
-    }
-  }
-}
-
-function deleteSubmodule(moduleId, subIndex) {
-  if (!currentUser) return;
-  if (!confirm('Delete this sub-topic?')) return;
-  
-  const module = modules.find(m => m.id === moduleId);
-  if (module) {
-    module.submodules.splice(subIndex, 1);
+  <script>
+    const USERS = { user1: { password: 'user123', name: 'Akanksha' }, user2: { password: 'user123', name: 'Vaishnavi' } };
     
-    // Remove progress
-    const key = `${moduleId}-${subIndex}`;
-    delete progress[currentUser][key];
-    
-    // Reindex remaining submodules
-    const newProgress = {};
-    module.submodules.forEach((sub, idx) => {
-      const oldKey = `${moduleId}-${idx}`;
-      const newKey = `${moduleId}-${idx}`;
-      if (progress[currentUser][oldKey]) {
-        newProgress[newKey] = progress[currentUser][oldKey];
+    // ========== COMPLETE SYLLABUS - ALL TOPICS IN DETAIL ==========
+    const osTopics = [
+      {
+        id: 1,
+        name: '1. Introduction to Operating Systems',
+        lectures: 6,
+        submodules: [
+          'Operating Systems Overview - System Overview and Functions of Operating Systems',
+          'What does an OS do?',
+          'Operating System Operations',
+          'Operating System Structure',
+          'Protection and Security',
+          'Computing Environments - Traditional, Mobile, Distributed, Client/Server, Peer to Peer Computing',
+          'Open Source Operating System',
+          'Booting',
+          'Operating System Services',
+          'System Calls, Types of System Calls and their Working'
+        ]
+      },
+      {
+        id: 2,
+        name: '2. Processes and Threads',
+        lectures: 6,
+        submodules: [
+          'Process Concept - The Processes, Process States, Process Control Block',
+          'Process Scheduling - Scheduling Queues, Schedulers, Context Switch',
+          'Operations on Process - Process Creation with Program Using fork(), Process Termination',
+          'Thread Scheduling - Threads, Benefits, Multithreading Models, Thread Libraries'
+        ]
+      },
+      {
+        id: 3,
+        name: '3. Process Scheduling',
+        lectures: 7,
+        submodules: [
+          'Basic Concept - CPU-I/O Burst Cycle, Scheduling Criteria, CPU Scheduler, Preemptive Scheduling, Dispatcher',
+          'Scheduling Algorithms - FCFS, SJF, Priority Scheduling, Round-Robin Scheduling, Multiple Queue Scheduling, Multilevel Feedback Queue Scheduling'
+        ]
+      },
+      {
+        id: 4,
+        name: '4. Synchronization',
+        lectures: 5,
+        submodules: [
+          'Background',
+          'Critical Section Problem',
+          'Semaphores: Usage, Implementation',
+          'Classic Problems of Synchronization: The Bounded Buffer Problem, The Reader Writer Problem, The Dining Philosopher Problem'
+        ]
+      },
+      {
+        id: 5,
+        name: '5. Memory Management',
+        lectures: 12,
+        submodules: [
+          'Background - Basic Hardware, Address Binding, Logical Versus Physical Address Space, Dynamic Loading, Dynamic Linking and Shared Libraries',
+          'Swapping',
+          'Contiguous Memory Allocation - Memory Mapping and Protection, Memory Allocation, Fragmentation',
+          'Paging - Basic Method, Hardware Support, Protection, Shared Pages',
+          'Segmentation - Basic Concept, Hardware',
+          'Virtual Memory Management - Background, Demand Paging, Performance of Demand Paging, Page Replacement - FIFO, Optimal, LRU, MFU'
+        ]
+      },
+      {
+        id: 6,
+        name: '6. Process Deadlocks',
+        lectures: 7,
+        submodules: [
+          'System Model',
+          'Deadlock Characterization - Necessary Conditions, Resource Allocation Graph',
+          'Deadlock Methods - Prevention and Deadlock Avoidance - Safe State, Resource Allocation Graph Algorithm, Banker\'s Algorithm',
+          'Deadlock Detection',
+          'Recovery from Deadlock - Process Termination, Resource Preemption'
+        ]
+      },
+      {
+        id: 7,
+        name: '7. File System Management',
+        lectures: 6,
+        submodules: [
+          'File Concept, File Attributes, File Operations',
+          'Access Methods - Sequential, Direct, Other Access Methods',
+          'Directory Overview, Single Level Directory, Two Level Directory, Tree Structure Directory, Acyclic Graph Directory, General Graph Directory',
+          'Allocation Methods - Contiguous Allocation, Linked Allocation, Indexed Allocation',
+          'Free Space Management - Bit Vector, Linked list, Grouping, Counting, Space Maps'
+        ]
+      },
+      {
+        id: 8,
+        name: '8. Disk Scheduling',
+        lectures: 4,
+        submodules: [
+          'Overview, Disk Structure',
+          'Disk Scheduling, FCFS Scheduling, SSTF Scheduling, Scan Scheduling - Scan Scheduling, Look Scheduling, Disk Management'
+        ]
+      },
+      {
+        id: 9,
+        name: '9. Introduction to Distributed Operating Systems and Architecture',
+        lectures: 11,
+        submodules: [
+          'What is a Distributed System, Design Goals',
+          'Types of Distributed Systems',
+          'Architectural Styles - Layered Architectures, Object-based Architectures, Resource-Centered Architectures',
+          'System Architecture - Centralized Organization, Decentralized Organizations, Peer-to-Peer Systems, Hybrid Architectures.',
+          'Example Architectures - Network File System(NFS), Web-based Distributed Systems'
+        ]
+      },
+      {
+        id: 10,
+        name: '10. Mobile Operating Systems',
+        lectures: 7,
+        submodules: [
+          'Introduction',
+          'Features',
+          'Special Constraints and Requirements of Mobile Operating System',
+          'Special Service Requirements',
+          'ARM and Intel architectures - Power Management',
+          'Mobile OS Architectures - Underlying OS, Kernel Structure & Native Level Programming, Runtime Issues, Approaches to Power Management',
+          'Commercial Mobile Operating Systems - Windows Mobile, iPhone OS (iOS), Android',
+          'A Comparative Study of Mobile Operating Systems (Palm OS, Android, Symbian OS, Blackberry OS, Apple iOS)'
+        ]
       }
-    });
-    progress[currentUser] = { ...progress[currentUser], ...newProgress };
+    ];
+
+    // ========== SET MODULES FROM osTopics ==========
+    let modules = osTopics.map(topic => ({
+      id: topic.id,
+      name: topic.name,
+      lectures: topic.lectures || 0,
+      submodules: topic.submodules
+    }));
     
-    saveData();
-    renderAll();
-    showToast('🗑️ Sub-topic deleted');
-  }
-}
+    let nextModuleId = 11;
+    let progress = { user1: {}, user2: {} };
+    let trash = [];
+    let attachments = {};
+    let currentUser = null, currentFilter = 'all', searchQuery = '';
 
-function addSubmodule(event, moduleId) {
-  event.preventDefault();
-  if (!currentUser) return;
-  
-  const input = document.getElementById(`subInput_${moduleId}`);
-  const name = input.value.trim();
-  if (!name) return;
-  
-  const module = modules.find(m => m.id === moduleId);
-  if (module) {
-    module.submodules.push(name);
-    const newIndex = module.submodules.length - 1;
-    const key = `${moduleId}-${newIndex}`;
-    progress[currentUser][key] = { status: 'pending', completedDate: null };
-    
-    // Also add for rival
-    const rival = currentUser === 'user1' ? 'user2' : 'user1';
-    progress[rival][key] = { status: 'pending', completedDate: null };
-    
-    saveData();
-    renderAll();
-    input.value = '';
-    showToast('📝 Sub-topic added!');
-  }
-}
-
-function deleteModule(moduleId) {
-  if (!currentUser) return;
-  if (!confirm('Delete this module and all its sub-topics?')) return;
-  
-  modules = modules.filter(m => m.id !== moduleId);
-  
-  // Remove progress for this module
-  Object.keys(progress).forEach(user => {
-    Object.keys(progress[user]).forEach(key => {
-      if (key.startsWith(`${moduleId}-`)) {
-        delete progress[user][key];
-      }
-    });
-  });
-  
-  saveData();
-  renderAll();
-  showToast('🗑️ Module deleted');
-}
-
-// ============================================================
-// 7. DATA PERSISTENCE
-// ============================================================
-
-function saveData() {
-  try {
-    const data = {
-      modules: modules,
-      progress: progress,
-      nextModuleId: nextModuleId
-    };
-    localStorage.setItem('os_tracker_data', JSON.stringify(data));
-  } catch (e) {
-    console.error('Save error:', e);
-  }
-}
-
-function loadData() {
-  try {
-    const raw = localStorage.getItem('os_tracker_data');
-    if (raw) {
-      const data = JSON.parse(raw);
-      modules = data.modules || modules;
-      progress = data.progress || progress;
-      nextModuleId = data.nextModuleId || nextModuleId;
-      
-      // Ensure all submodules have progress entries
-      modules.forEach(module => {
-        module.submodules.forEach((sub, index) => {
-          const key = `${module.id}-${index}`;
-          ['user1', 'user2'].forEach(user => {
-            if (!progress[user]) progress[user] = {};
-            if (!progress[user][key]) {
-              progress[user][key] = { status: 'pending', completedDate: null };
-            }
-          });
-        });
+    function initProgress() {
+      modules.forEach(m => { 
+        ['user1','user2'].forEach(u => { 
+          if(!progress[u]) progress[u]={}; 
+          m.submodules.forEach((_,i)=>{ 
+            const k=m.id+'-'+i; 
+            if(!progress[u][k]) progress[u][k]={status:'pending',completedDate:null}; 
+          }); 
+        }); 
       });
-      
-      return true;
     }
-  } catch (e) {
-    console.error('Load error:', e);
-  }
-  return false;
-}
+    initProgress();
 
-// ============================================================
-// 8. TOAST NOTIFICATION
-// ============================================================
+    function getModuleProgress(user, module) {
+      let total=module.submodules.length, completed=0, inProgress=0;
+      module.submodules.forEach((_,i)=>{ 
+        const st=progress[user]?.[module.id+'-'+i]?.status; 
+        if(st==='completed') completed++; 
+        else if(st==='in-progress') inProgress++; 
+      });
+      return { total, completed, inProgress, pending: total-completed-inProgress, percentage: total?Math.round(completed/total*100):0, isComplete: total>0 && completed===total };
+    }
+    
+    function getUserProgress(user) {
+      let totalSub=0, compSub=0, compMod=0;
+      modules.forEach(m=>{ 
+        const p=getModuleProgress(user,m); 
+        totalSub+=p.total; 
+        compSub+=p.completed; 
+        if(p.isComplete) compMod++; 
+      });
+      return { totalSubmodules:totalSub, completedSubmodules:compSub, completedModules:compMod, totalModules:modules.length, percentage: totalSub?Math.round(compSub/totalSub*100):0 };
+    }
+    
+    function getFilteredModules() {
+      let f = [...modules];
+      if(searchQuery) { 
+        const q=searchQuery.toLowerCase(); 
+        f=f.filter(m=>m.name.toLowerCase().includes(q)||m.submodules.some(s=>s.toLowerCase().includes(q))); 
+      }
+      if(currentFilter!=='all') f=f.filter(m=>{ 
+        const p=getModuleProgress(currentUser,m); 
+        if(currentFilter==='completed') return p.isComplete; 
+        if(currentFilter==='in-progress') return !p.isComplete && p.completed>0; 
+        if(currentFilter==='pending') return p.completed===0; 
+        return true; 
+      });
+      return f;
+    }
 
-let toastTimeout;
+    function getAttachments(moduleId, subIndex) {
+      const key = moduleId+'-'+subIndex;
+      if(!attachments[key]) attachments[key] = { links: [], images: [] };
+      return attachments[key];
+    }
 
-function showToast(message, isError = false) {
-  toast.textContent = message;
-  toast.className = 'toast show' + (isError ? ' error' : '');
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => {
-    toast.className = 'toast';
-  }, 3000);
-}
+    function renderAll() {
+      if(!currentUser) return;
+      const userProg = getUserProgress(currentUser), rival = currentUser==='user1'?'user2':'user1', rivalProg = getUserProgress(rival);
+      document.getElementById('welcomeMsg').textContent=`👋 Welcome, ${USERS[currentUser].name}`;
+      document.getElementById('userStats').textContent=`Complete all sub-topics to finish modules.`;
+      
+      const total=userProg.percentage+rivalProg.percentage;
+      const left=total? (userProg.percentage/total)*100 : 50, right=total? (rivalProg.percentage/total)*100 : 50;
+      document.getElementById('battleFillLeft').style.width=left+'%'; 
+      document.getElementById('battleFillLeft').textContent=userProg.percentage+'%';
+      document.getElementById('battleFillRight').style.width=right+'%'; 
+      document.getElementById('battleFillRight').textContent=rivalProg.percentage+'%';
+      document.getElementById('battleYou').textContent=USERS[currentUser].name; 
+      document.getElementById('battleRival').textContent=USERS[rival].name;
+      
+      document.getElementById('statModules').textContent=userProg.totalModules;
+      document.getElementById('statCompletedModules').textContent=userProg.completedModules;
+      document.getElementById('statSubtopics').textContent=userProg.totalSubmodules;
+      document.getElementById('statCompletedSubtopics').textContent=userProg.completedSubmodules;
+      document.getElementById('statProgress').textContent=userProg.percentage+'%';
+      document.getElementById('statRivalProgress').textContent=rivalProg.percentage+'%';
+      
+      document.getElementById('trashCount').textContent = `(${trash.length} items)`;
+      const trashList = document.getElementById('trashList');
+      if(!trash.length) { trashList.innerHTML='<div style="opacity:0.5;padding:0.5rem;">Trash is empty</div>'; }
+      else {
+        trashList.innerHTML = trash.map((t, idx) => `
+          <div class="trash-item">
+            <span><strong>${t.subName}</strong> · ${t.moduleName} <span style="opacity:0.5;font-size:0.75rem;">deleted ${t.deletedAt||'recently'}</span></span>
+            <div class="trash-actions">
+              <button class="btn-add-sub" onclick="restoreFromTrash(${idx})" style="background:#22c55e;padding:0.2rem 0.8rem;">↩️ Restore</button>
+              <button class="btn-add-sub" onclick="permanentDelete(${idx})" style="background:#ef4444;padding:0.2rem 0.8rem;">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      const filtered=getFilteredModules();
+      if(!filtered.length) { document.getElementById('modulesGrid').innerHTML='<div style="text-align:center;padding:2rem;opacity:0.5;">📭 No modules found</div>'; return; }
+      document.getElementById('modulesGrid').innerHTML=filtered.map(m=>{
+        const p=getModuleProgress(currentUser,m);
+        const cls=p.isComplete?'completed':(p.completed>0?'in-progress':'pending');
+        const label=p.isComplete?'✅ Complete':(p.completed>0?'🔄 In Progress':'⏳ Pending');
+        const isModuleComplete = p.isComplete;
+        return `<div class="module-card ${cls}"><div class="module-header"><div><div class="module-name">${m.name}</div><div class="module-subject">📚 ${m.lectures} lectures · ${m.submodules.length} topics</div></div><div class="module-stats"><div class="module-progress"><div class="module-progress-bar"><div class="module-progress-fill" style="width:${p.percentage}%"></div></div><span class="module-progress-text">${p.percentage}%</span></div><span class="module-status ${cls}">${label}</span><button class="btn-delete-module ${isModuleComplete ? 'disabled' : ''}" onclick="${isModuleComplete ? '' : `deleteModule(${m.id})`}" ${isModuleComplete ? 'disabled' : ''}>${isModuleComplete ? '🔒' : '🗑️'}</button></div></div><div class="submodules">${m.submodules.map((sub,i)=>{ const k=m.id+'-'+i; const st=progress[currentUser][k]?.status||'pending'; const cls2=st==='completed'?'completed':(st==='in-progress'?'in-progress':'pending'); const label2=st==='completed'?'✅ Done':(st==='in-progress'?'🔄 In Progress':'⏳ Pending'); const att = getAttachments(m.id, i); const isCompleted = st==='completed'; return `<div class="submodule-item ${cls2}"><span class="submodule-name">${sub}</span><span class="submodule-status ${cls2}">${label2}</span><div class="submodule-actions">${!isCompleted ? `<button class="btn-icon" onclick="setSubProgress(${m.id},${i},'in-progress')">🔄</button><button class="btn-icon" onclick="setSubProgress(${m.id},${i},'completed')">✅</button>` : '<span style="opacity:0.4;">✅</span>'}<button class="btn-icon ${isCompleted ? 'disabled' : ''}" onclick="${isCompleted ? '' : `deleteSubmodule(${m.id},${i})`}" ${isCompleted ? 'disabled' : ''}>${isCompleted ? '🔒' : '🗑️'}</button></div><div class="attachments">${att.links.map(l => `<a href="${l}" target="_blank" class="attachment-link">🔗 Link</a>`).join('')}${att.images.map(img => `<img src="${img}" class="attachment-img" onclick="window.open('${img}','_blank')" />`).join('')}<form class="add-attachment-form" onsubmit="addAttachment(event,${m.id},${i})"><input type="text" placeholder="URL (link or image)" name="url" style="width:120px;"><button type="submit" class="btn-icon" style="font-size:0.8rem;">➕</button></form></div></div>`; }).join('')}<form class="add-sub-form" onsubmit="${isModuleComplete ? 'event.preventDefault(); showToast(\"Cannot add to completed module\", true);' : `addSubmodule(event,${m.id})`}"><input type="text" id="subInput_${m.id}" placeholder="${isModuleComplete ? 'Module completed 🔒' : 'New sub-topic...'}" required ${isModuleComplete ? 'disabled' : ''}><button type="submit" class="btn-add-sub ${isModuleComplete ? 'disabled' : ''}" ${isModuleComplete ? 'disabled' : ''}>+ Add</button></form></div></div>`;
+      }).join('');
+    }
 
-// ============================================================
-// 9. AUTHENTICATION
-// ============================================================
-
-function login(username, password) {
-  const user = USERS[username];
-  if (user && user.password === password) {
-    currentUser = username;
-    localStorage.setItem('os_tracker_user', username);
-    return true;
-  }
-  return false;
-}
-
-function logout() {
-  currentUser = null;
-  localStorage.removeItem('os_tracker_user');
-  loginPage.style.display = 'flex';
-  appShell.style.display = 'none';
-  document.getElementById('username').value = '';
-  document.getElementById('password').value = '';
-}
-
-// ============================================================
-// 10. EVENT LISTENERS
-// ============================================================
-
-// Login
-loginForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const username = document.getElementById('username').value.trim().toLowerCase();
-  const password = document.getElementById('password').value.trim();
-  
-  if (login(username, password)) {
-    errorMessage.classList.remove('show');
-    loginPage.style.display = 'none';
-    appShell.style.display = 'block';
-    document.getElementById('userBadge').textContent = `👤 ${USERS[currentUser].name}`;
-    renderAll();
-  } else {
-    errorMessage.classList.add('show');
-  }
-});
-
-// Logout
-logoutBtn.addEventListener('click', logout);
-
-// Add Module
-addModuleForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  if (!currentUser) return;
-  
-  const name = document.getElementById('moduleName').value.trim();
-  const lectures = parseInt(document.getElementById('moduleLectures').value);
-  
-  if (name && lectures > 0) {
-    const newModule = {
-      id: nextModuleId++,
-      name: name,
-      lectures: lectures,
-      submodules: ['Add your first sub-topic here']
+    window.setSubProgress = function(mid, idx, status) {
+      const k=mid+'-'+idx; if(!progress[currentUser][k]) progress[currentUser][k]={status:'pending',completedDate:null};
+      progress[currentUser][k].status=status; if(status==='completed') progress[currentUser][k].completedDate=new Date().toDateString();
+      saveData(); renderAll(); showToast(status==='completed'?'✅ Sub-topic completed':'🔄 In progress');
     };
     
-    modules.push(newModule);
-    
-    // Initialize progress for both users
-    ['user1', 'user2'].forEach(user => {
-      const key = `${newModule.id}-0`;
-      if (!progress[user]) progress[user] = {};
-      progress[user][key] = { status: 'pending', completedDate: null };
+    window.deleteSubmodule = function(mid, idx) {
+      const mod=modules.find(m=>m.id===mid); if(!mod) return;
+      const subName = mod.submodules[idx];
+      const p = getModuleProgress(currentUser, mod);
+      if(p.isComplete) {
+        showToast('Cannot delete from completed module', true);
+        return;
+      }
+      trash.push({ moduleId: mid, subIndex: idx, subName, deletedAt: new Date().toLocaleString(), moduleName: mod.name });
+      mod.submodules.splice(idx,1);
+      const newP={}; Object.keys(progress[currentUser]).forEach(k=>{ if(k.startsWith(mid+'-')) { const parts=k.split('-'); const oldIdx=parseInt(parts[1]); if(oldIdx>idx) { const newK=mid+'-'+(oldIdx-1); newP[newK]=progress[currentUser][k]; } else if(oldIdx<idx) newP[k]=progress[currentUser][k]; } });
+      Object.assign(progress[currentUser], newP);
+      const newAtt={}; Object.keys(attachments).forEach(k=>{ if(k.startsWith(mid+'-')) { const parts=k.split('-'); const oldIdx=parseInt(parts[1]); if(oldIdx>idx) { const newK=mid+'-'+(oldIdx-1); newAtt[newK]=attachments[k]; } else if(oldIdx<idx) newAtt[k]=attachments[k]; } });
+      Object.assign(attachments, newAtt);
+      saveData(); renderAll(); showToast('🗑️ Moved to trash');
+    };
+
+    window.restoreFromTrash = function(idx) {
+      const t = trash[idx];
+      if(!t) return;
+      const mod = modules.find(m=>m.id===t.moduleId);
+      if(!mod) { trash.splice(idx,1); saveData(); renderAll(); showToast('Module no longer exists', true); return; }
+      const insertIdx = Math.min(t.subIndex, mod.submodules.length);
+      mod.submodules.splice(insertIdx, 0, t.subName);
+      const newP={};
+      Object.keys(progress[currentUser]).forEach(k=>{
+        if(k.startsWith(t.moduleId+'-')) {
+          const parts=k.split('-');
+          const oldIdx=parseInt(parts[1]);
+          if(oldIdx >= insertIdx) {
+            const newK=t.moduleId+'-'+(oldIdx+1);
+            newP[newK]=progress[currentUser][k];
+          } else {
+            newP[k]=progress[currentUser][k];
+          }
+        } else {
+          newP[k]=progress[currentUser][k];
+        }
+      });
+      const newKey = t.moduleId+'-'+insertIdx;
+      newP[newKey] = { status:'pending', completedDate:null };
+      Object.assign(progress[currentUser], newP);
+      const newAtt={};
+      Object.keys(attachments).forEach(k=>{
+        if(k.startsWith(t.moduleId+'-')) {
+          const parts=k.split('-');
+          const oldIdx=parseInt(parts[1]);
+          if(oldIdx >= insertIdx) {
+            const newK=t.moduleId+'-'+(oldIdx+1);
+            newAtt[newK]=attachments[k];
+          } else {
+            newAtt[k]=attachments[k];
+          }
+        } else {
+          newAtt[k]=attachments[k];
+        }
+      });
+      Object.assign(attachments, newAtt);
+      trash.splice(idx,1);
+      saveData(); renderAll(); showToast(`↩️ "${t.subName}" restored to original position`);
+    };
+
+    window.permanentDelete = function(idx) {
+      if(!confirm('Permanently delete this item?')) return;
+      trash.splice(idx,1);
+      saveData(); renderAll(); showToast('🗑️ Permanently deleted');
+    };
+
+    window.restoreAllTrash = function() {
+      if(!trash.length) return showToast('Trash is empty');
+      const items = [...trash].sort((a,b) => a.moduleId - b.moduleId || a.subIndex - b.subIndex);
+      trash = [];
+      items.reverse().forEach(t => {
+        const mod = modules.find(m=>m.id===t.moduleId);
+        if(mod) {
+          const insertIdx = Math.min(t.subIndex, mod.submodules.length);
+          mod.submodules.splice(insertIdx, 0, t.subName);
+          const newKey = t.moduleId+'-'+insertIdx;
+          if(!progress[currentUser][newKey]) progress[currentUser][newKey]={status:'pending',completedDate:null};
+        }
+      });
+      const affected = new Set(items.map(t=>t.moduleId));
+      affected.forEach(mid => {
+        const mod = modules.find(m=>m.id===mid);
+        if(mod) {
+          const newP={};
+          mod.submodules.forEach((_,i)=>{ const k=mid+'-'+i; if(progress[currentUser][k]) newP[k]=progress[currentUser][k]; else newP[k]={status:'pending',completedDate:null}; });
+          Object.assign(progress[currentUser], newP);
+          const newAtt={};
+          Object.keys(attachments).forEach(k=>{ if(k.startsWith(mid+'-')) { const parts=k.split('-'); const idx=parseInt(parts[1]); if(idx<mod.submodules.length) newAtt[mid+'-'+idx]=attachments[k]; } });
+          Object.assign(attachments, newAtt);
+        }
+      });
+      saveData(); renderAll(); showToast('✅ All items restored to original positions');
+    };
+
+    window.emptyTrash = function() {
+      if(!trash.length) return showToast('Trash is already empty');
+      if(!confirm('Permanently delete all items in trash?')) return;
+      trash = [];
+      saveData(); renderAll(); showToast('🗑️ Trash emptied');
+    };
+
+    window.addAttachment = function(e, mid, idx) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const url = input.value.trim();
+      if(!url) return showToast('Please enter a URL', true);
+      const att = getAttachments(mid, idx);
+      if(url.match(/\.(jpeg|jpg|png|gif|webp|svg|bmp)$/i) || url.match(/^data:image/)) {
+        att.images.push(url);
+      } else {
+        att.links.push(url);
+      }
+      input.value = '';
+      saveData(); renderAll(); showToast('📎 Attachment added');
+    };
+
+    window.deleteModule = function(mid) {
+      const mod = modules.find(m=>m.id===mid);
+      if(!mod) return;
+      const p = getModuleProgress(currentUser, mod);
+      if(p.isComplete) {
+        showToast('Cannot delete completed module', true);
+        return;
+      }
+      if(!confirm('Delete this module and all sub-topics? (They will be moved to trash)')) return;
+      if(mod) {
+        mod.submodules.forEach((sub, i) => {
+          trash.push({ moduleId: mid, subIndex: i, subName: sub, deletedAt: new Date().toLocaleString(), moduleName: mod.name });
+        });
+      }
+      modules=modules.filter(m=>m.id!==mid);
+      Object.keys(progress).forEach(u=>{ Object.keys(progress[u]).forEach(k=>{ if(k.startsWith(mid+'-')) delete progress[u][k]; }); });
+      Object.keys(attachments).forEach(k=>{ if(k.startsWith(mid+'-')) delete attachments[k]; });
+      saveData(); renderAll(); showToast('🗑️ Module moved to trash');
+    };
+
+    window.addSubmodule = function(e, mid) {
+      e.preventDefault(); 
+      const input=document.getElementById('subInput_'+mid); 
+      const name=input.value.trim(); 
+      if(!name) return;
+      const mod=modules.find(m=>m.id===mid); 
+      if(!mod) return;
+      const p = getModuleProgress(currentUser, mod);
+      if(p.isComplete) {
+        showToast('Cannot add to completed module', true);
+        return;
+      }
+      mod.submodules.push(name); 
+      const idx=mod.submodules.length-1; 
+      const k=mid+'-'+idx;
+      ['user1','user2'].forEach(u=>{ if(!progress[u]) progress[u]={}; progress[u][k]={status:'pending',completedDate:null}; });
+      saveData(); renderAll(); input.value=''; showToast('📝 Sub-topic added');
+    };
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('os_tracker_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    }
+    function loadTheme() {
+      const theme = localStorage.getItem('os_tracker_theme');
+      if(theme === 'dark') document.body.classList.add('dark');
+    }
+
+    function saveData() { try { localStorage.setItem('os_tracker_data', JSON.stringify({ modules, progress, nextModuleId, trash, attachments })); } catch(e){} }
+    function loadData() {
+      try { const raw=localStorage.getItem('os_tracker_data'); if(raw){ const d=JSON.parse(raw); modules=d.modules||modules; progress=d.progress||progress; nextModuleId=d.nextModuleId||nextModuleId; trash=d.trash||[]; attachments=d.attachments||{}; initProgress(); return true; } } catch(e){}
+      return false;
+    }
+
+    window.resetAllData = function() {
+      if(confirm('⚠️ This will reset ALL data and restore all original topics. Your progress will be lost. Are you sure?')) {
+        localStorage.removeItem('os_tracker_data');
+        location.reload();
+      }
+    };
+
+    let toastTimer;
+    function showToast(msg, err=false) { const t=document.getElementById('toast'); t.textContent=msg; t.className='toast show'+(err?' error':''); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.className='toast', 2800); }
+
+    function login(username, password) { const u=USERS[username]; if(u && u.password===password){ currentUser=username; localStorage.setItem('os_tracker_user', username); return true; } return false; }
+    function logout(){ currentUser=null; localStorage.removeItem('os_tracker_user'); document.getElementById('loginPage').style.display='flex'; document.getElementById('appShell').style.display='none'; }
+
+    document.getElementById('loginForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const u=document.getElementById('username').value.trim().toLowerCase(), p=document.getElementById('password').value.trim();
+      if(login(u,p)){ document.getElementById('errorMessage').classList.remove('show'); document.getElementById('loginPage').style.display='none'; document.getElementById('appShell').style.display='block'; document.getElementById('userBadge').textContent='👤 '+USERS[currentUser].name; renderAll(); }
+      else document.getElementById('errorMessage').classList.add('show');
     });
-    
-    saveData();
-    renderAll();
-    document.getElementById('moduleName').value = '';
-    document.getElementById('moduleLectures').value = '';
-    showToast('📚 Module added!');
-  }
-});
+    document.getElementById('logoutBtn').addEventListener('click', logout);
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    document.getElementById('addModuleForm').addEventListener('submit', e=>{
+      e.preventDefault(); if(!currentUser) return;
+      const name=document.getElementById('moduleName').value.trim(), lectures=parseInt(document.getElementById('moduleLectures').value);
+      if(!name || lectures<1) return showToast('Please fill all fields', true);
+      const newMod={ id:nextModuleId++, name, lectures, submodules:['Add your first sub-topic'] };
+      modules.push(newMod);
+      ['user1','user2'].forEach(u=>{ if(!progress[u]) progress[u]={}; progress[u][newMod.id+'-0']={status:'pending',completedDate:null}; });
+      saveData(); renderAll(); document.getElementById('moduleName').value=''; document.getElementById('moduleLectures').value=''; showToast('📚 Module added');
+    });
+    document.getElementById('filterStatus').addEventListener('change', e=>{ currentFilter=e.target.value; renderAll(); });
+    document.getElementById('searchModule').addEventListener('input', e=>{ searchQuery=e.target.value; renderAll(); });
 
-// Filters
-filterStatus.addEventListener('change', (e) => {
-  currentFilter = e.target.value;
-  renderModules();
-});
-
-searchModule.addEventListener('input', (e) => {
-  searchQuery = e.target.value;
-  renderModules();
-});
-
-// ============================================================
-// 11. INIT
-// ============================================================
-
-function init() {
-  loadData();
-  
-  const savedUser = localStorage.getItem('os_tracker_user');
-  if (savedUser && USERS[savedUser]) {
-    currentUser = savedUser;
-    loginPage.style.display = 'none';
-    appShell.style.display = 'block';
-    document.getElementById('userBadge').textContent = `👤 ${USERS[currentUser].name}`;
-    renderAll();
-  } else {
-    loginPage.style.display = 'flex';
-    appShell.style.display = 'none';
-  }
-}
-
-// Start the app
-init();
-
-// Auto-save every 30 seconds
-setInterval(saveData, 30000);
-
-// Auto-refresh every minute
-setInterval(() => {
-  if (currentUser) renderAll();
-}, 60000);
-
-console.log('🚀 OS Learning Tracker initialized!');
-console.log('🔑 Demo: user1/user123 or user2/user123');
-console.log('📚 Based on your OS Syllabus with Modules & Submodules');
-</script>
-
+    loadTheme();
+    loadData();
+    const saved=localStorage.getItem('os_tracker_user');
+    if(saved && USERS[saved]) { currentUser=saved; document.getElementById('loginPage').style.display='none'; document.getElementById('appShell').style.display='block'; document.getElementById('userBadge').textContent='👤 '+USERS[currentUser].name; renderAll(); }
+    else { document.getElementById('loginPage').style.display='flex'; document.getElementById('appShell').style.display='none'; }
+    setInterval(saveData, 15000);
+    console.log('🚀 LearnOS Tracker ready');
+  </script>
 </body>
 </html>
